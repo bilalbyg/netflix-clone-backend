@@ -12,7 +12,7 @@ Run from this directory. Java 21 is required. On Windows Git Bash set `JAVA_HOME
 
 | Task | Command |
 |---|---|
-| Start dependencies | `docker compose up -d` (PostgreSQL 5432, MinIO 9000 and console 9001) |
+| Start dependencies | `docker compose up -d --wait` (PostgreSQL 5432, MinIO 9000 and console 9001). Without `--wait` the app can start before PostgreSQL is ready |
 | Stop dependencies | `docker compose down` (add `-v` to delete data) |
 | Run the app | `./gradlew bootRun` (http://localhost:8080) |
 | Fast tests, no Docker | `./gradlew test` |
