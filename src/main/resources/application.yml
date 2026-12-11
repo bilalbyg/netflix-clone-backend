@@ -1,0 +1,27 @@
+spring:
+  application:
+    name: netflix-clone-backend
+  datasource:
+    # Defaults match docker-compose.yml; override with environment variables.
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/netflix}
+    username: ${DB_USERNAME:netflix}
+    password: ${DB_PASSWORD:netflix}
+  jpa:
+    open-in-view: false
+    hibernate:
+      # The schema is owned by Flyway; Hibernate only checks that entities match it.
+      ddl-auto: validate
+  flyway:
+    locations: classpath:db/migration
+
+springdoc:
+  api-docs:
+    path: /api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,modulith
