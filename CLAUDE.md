@@ -2,7 +2,9 @@
 
 Read `AGENT.md` first: it holds the project rules (TDD, one step at a time, ADRs, module boundaries, commit rules). This file only lists commands and conventions specific to Claude Code.
 
-The full project brief is `../netflix-clone-agent-prompt.md`. Read it at the start of every session and work only on the current version and step.
+At the start of every session read `../llm-wiki/index.md` and `../llm-wiki/wiki/status.md`. They are a short, current summary of the project and cost far fewer tokens than the full brief. Read `../netflix-clone-agent-prompt.md` only when the wiki has no answer or looks wrong. Work only on the current version and step.
+
+When a step, decision or version is finished, update the wiki as described in `../llm-wiki/CLAUDE.md`.
 
 ## Commands
 
