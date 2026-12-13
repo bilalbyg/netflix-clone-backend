@@ -49,6 +49,7 @@ Commit messages:
 | `ci` | CI configuration |
 
 - Reference the issue with a number such as `#15` in the body or as the last line: `Closes #15` closes it on the commit that finishes the issue. Keep that line free of parentheses too.
+- **Never create a commit until the user says so.** "Prepare the commit" means: run the `mattpocock-skills:code-review` skill on the pending changes, fix or report its findings, and write the commit messages and descriptions, then wait. Only "commit it" (or similar) from the user triggers `git commit`. Never push without being asked either.
 - Never commit videos (`sample-videos/`), `.env` files or secrets.
 
 Versions: when a version is complete, update `CHANGELOG.md` and create a tag such as `v1.0.0` in every repository.

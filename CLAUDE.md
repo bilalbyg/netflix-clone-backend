@@ -33,6 +33,10 @@ Useful URLs while the app runs: `/api-docs` (OpenAPI), `/swagger-ui.html`, `/act
 - API paths start with `/api/v1/`. Errors use RFC 9457 Problem Details. Lists use cursor pagination.
 - Spring Boot is 4.x. Code from Boot 3 tutorials may need changes: starter names, Jackson 3, Testcontainers 2 package names.
 
+## Commit gate
+
+Do not run `git commit` or `git push` until the user says so. When asked to "prepare the commit", run the `mattpocock-skills:code-review` skill first, then write the commit messages and descriptions and wait for approval. Details are in `AGENT.md`.
+
 ## Before you finish a step
 
 1. `./gradlew check` is green.
