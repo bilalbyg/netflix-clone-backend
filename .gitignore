@@ -39,3 +39,23 @@ out/
 ### Project ###
 sample-videos/
 .env
+
+### Planning notes (local) ###
+TODO.md
+FIXME.md
+
+### Environment / secrets ###
+.env.*
+!.env.example
+*.pem
+*.key
+
+### Logs / local data ###
+*.log
+logs/
+docker/**/data/
+*.hprof
+
+### OS ###
+.DS_Store
+Thumbs.db
