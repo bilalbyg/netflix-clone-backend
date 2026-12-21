@@ -1,0 +1,14 @@
+{
+  "Servers": {
+    "1": {
+      "Name": "netflix-local",
+      "Group": "Servers",
+      "Host": "postgres",
+      "Port": 5432,
+      "MaintenanceDB": "netflix",
+      "Username": "netflix",
+      "SSLMode": "disable",
+      "PasswordExecCommand": "echo netflix"
+    }
+  }
+}

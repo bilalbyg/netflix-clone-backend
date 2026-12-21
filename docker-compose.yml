@@ -8,7 +8,7 @@ services:
       POSTGRES_USER: netflix
       POSTGRES_PASSWORD: netflix
     ports:
-      - "5432:5432"
+      - "127.0.0.1:5432:5432"
     volumes:
       # PostgreSQL 18+ images keep data under /var/lib/postgresql/<major>/...
       - postgres-data:/var/lib/postgresql
@@ -17,6 +17,24 @@ services:
       interval: 5s
       timeout: 3s
       retries: 10
+
+  # Database browser at http://localhost:5050. No login, so it only listens on this machine.
+  pgadmin:
+    image: dpage/pgadmin4:9.20
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@example.com
+      PGADMIN_DEFAULT_PASSWORD: netflix
+      PGADMIN_CONFIG_SERVER_MODE: "False"
+      PGADMIN_CONFIG_MASTER_PASSWORD_REQUIRED: "False"
+      PGADMIN_CONFIG_ENABLE_SERVER_PASS_EXEC_CMD: "True"
+    ports:
+      - "127.0.0.1:5050:80"
+    volumes:
+      - ./docker/pgadmin/servers.json:/pgadmin4/servers.json:ro
+      - pgadmin-data:/var/lib/pgadmin
+    depends_on:
+      postgres:
+        condition: service_healthy
 
   minio:
     # The official minio/minio image was removed from Docker Hub; Chainguard builds the
@@ -27,11 +45,12 @@ services:
       MINIO_ROOT_USER: netflix
       MINIO_ROOT_PASSWORD: netflix-secret
     ports:
-      - "9000:9000"   # S3 API
-      - "9001:9001"   # Web console
+      - "127.0.0.1:9000:9000"   # S3 API
+      - "127.0.0.1:9001:9001"   # Web console
     volumes:
       - minio-data:/data
 
 volumes:
   postgres-data:
   minio-data:
+  pgadmin-data:
