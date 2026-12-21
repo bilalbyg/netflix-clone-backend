@@ -6,6 +6,9 @@ spring:
     url: ${DB_URL:jdbc:postgresql://localhost:5432/netflix}
     username: ${DB_USERNAME:netflix}
     password: ${DB_PASSWORD:netflix}
+  mvc:
+    problemdetails:
+      enabled: true
   jpa:
     open-in-view: false
     hibernate:
