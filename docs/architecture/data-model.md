@@ -1,0 +1,18 @@
+# Veri modeli
+
+Şema Flyway'e aittir (`src/main/resources/db/migration`). Şu an yalnızca `catalog` modülünün tabloları var.
+
+| Tablo | İçerik |
+|---|---|
+| `movie` | Film: ad, açıklama, telif atfı, tür, yıl, yaş sınırı, görsel, `featured`, `top10`, `badge` |
+| `series` | Dizi: `movie` ile aynı sütunlar ve `season_count` |
+| `home_row` | Ana sayfa sırası: başlık, `position`, `layout` |
+| `home_row_item` | Sıradaki kart: `movie_id` veya `series_id`. Veritabanı tam olarak birinin dolu olmasını zorunlu kılar |
+
+Film ve dizi ayrı tablolardır ([ADR 0006](../decisions/0006-separate-movie-and-series.md)). Sıra ikisini karıştırabildiği için `home_row_item` iki ayrı yabancı anahtar taşır.
+
+## Geçici alanlar
+- `home_row_item.progress_percent`: gerçek ilerleme `playback` modülünden gelecek.
+- `home_row_item.episode_title`, `duration_minutes`: sezon ve bölüm tabloları gelince oradan okunacak.
+- "Listem" sabit bir sıradır; profil gelince profile ait olacak.
+- `V2`, `V4`, `V5`, `V6` örnek veri ekler. `Örnek içerik` atıflı başlıkların hepsi uydurmadır.

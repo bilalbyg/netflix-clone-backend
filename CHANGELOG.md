@@ -5,6 +5,8 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/), sürümler: [SemVer](ht
 ## [Yayınlanmadı]
 
 ### Eklendi
+- `catalog`: ayrı `movie` ve `series` tabloları, örnek veri ve `GET /api/v1/catalog/featured` (ADR 0006). Banner için tür, yıl, yaş sınırı, görsel ve sezon sayısı sütunları; öne çıkan içerik Caminandes.
+- `catalog`: anasayfa sıraları `GET /api/v1/catalog/rows` ve uydurma yer tutucu içerikler; devam et, bölüm ve Top 10 düzenleri, Listem.
 - Proje iskeleti: Java 21, Spring Boot 4.2, Gradle Kotlin DSL, Spring Modulith, springdoc-openapi, Flyway, JaCoCo.
 - PostgreSQL 18 ve MinIO içeren `docker-compose.yml`.
 - Blender Foundation açık filmleri için `scripts/download-sample-videos.sh`.
