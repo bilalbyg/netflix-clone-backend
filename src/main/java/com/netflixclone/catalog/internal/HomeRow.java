@@ -1,0 +1,48 @@
+package com.netflixclone.catalog.internal;
+
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.OneToMany;
+import jakarta.persistence.OrderBy;
+import jakarta.persistence.Table;
+import java.util.List;
+import java.util.UUID;
+
+@Entity
+@Table(name = "home_row")
+class HomeRow {
+
+	@Id
+	@GeneratedValue
+	private UUID id;
+
+	private String title;
+
+	private int position;
+
+	@jakarta.persistence.Enumerated(jakarta.persistence.EnumType.STRING)
+	private RowLayout layout;
+
+	@OneToMany
+	@JoinColumn(name = "row_id")
+	@OrderBy("position")
+	private List<HomeRowItem> items;
+
+	UUID getId() {
+		return id;
+	}
+
+	String getTitle() {
+		return title;
+	}
+
+	RowLayout getLayout() {
+		return layout;
+	}
+
+	List<HomeRowItem> getItems() {
+		return items;
+	}
+}

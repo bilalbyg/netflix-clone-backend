@@ -11,6 +11,9 @@ spring:
       enabled: true
   jpa:
     open-in-view: false
+    properties:
+      # Load lazy associations in groups, so the home rows do not cost one query per card.
+      hibernate.default_batch_fetch_size: 100
     hibernate:
       # The schema is owned by Flyway; Hibernate only checks that entities match it.
       ddl-auto: validate

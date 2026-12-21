@@ -42,6 +42,12 @@ abstract class CatalogContent {
 
 	private boolean featured;
 
+	private boolean top10;
+
+	@jakarta.persistence.Enumerated(jakarta.persistence.EnumType.STRING)
+	@Column(length = 30)
+	private Badge badge;
+
 	@CreationTimestamp
 	@Column(nullable = false, updatable = false)
 	private Instant createdAt;
@@ -76,6 +82,14 @@ abstract class CatalogContent {
 
 	String getMaturityRating() {
 		return maturityRating;
+	}
+
+	boolean isTop10() {
+		return top10;
+	}
+
+	Badge getBadge() {
+		return badge;
 	}
 
 	String getImageUrl() {
