@@ -11,5 +11,6 @@ Yeni bir kütüphane, araç veya desen eklerken sorun, alternatifler ve seçim n
 | [0005](0005-test-strategy-and-coverage.md) | Test stratejisi ve JaCoCo | Kabul edildi |
 | [0006](0006-separate-movie-and-series.md) | Film ve dizi ayrı entity | Kabul edildi |
 | [0007](0007-pgadmin-for-local-database.md) | Yerel veritabanı için pgAdmin | Kabul edildi |
+| [0008](0008-content-language.md) | İçerik dili ve çeviri tabloları | Kabul edildi |
 
 Sıradaki ADR'ler: JWT ve parola saklama (identity), S3 istemcisi ve FFmpeg çağırma yöntemi (media).
