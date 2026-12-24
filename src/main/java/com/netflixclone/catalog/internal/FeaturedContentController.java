@@ -1,6 +1,8 @@
 package com.netflixclone.catalog.internal;
 
+import java.util.Locale;
 import org.springframework.http.HttpStatus;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -20,10 +22,11 @@ class FeaturedContentController {
 
 	/** A featured movie wins over a featured series. */
 	@GetMapping("/featured")
-	FeaturedContentResponse featured() {
+	@Transactional(readOnly = true)
+	FeaturedContentResponse featured(Locale locale) {
 		return movies.findFirstByFeaturedTrueOrderByCreatedAtDesc()
-				.map(FeaturedContentResponse::from)
-				.or(() -> series.findFirstByFeaturedTrueOrderByCreatedAtDesc().map(FeaturedContentResponse::from))
+				.map(movie -> FeaturedContentResponse.from(movie, locale))
+				.or(() -> series.findFirstByFeaturedTrueOrderByCreatedAtDesc().map(show -> FeaturedContentResponse.from(show, locale)))
 				.orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "No featured content"));
 	}
 }

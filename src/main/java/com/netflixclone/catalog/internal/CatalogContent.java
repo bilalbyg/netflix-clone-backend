@@ -5,6 +5,9 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
 import jakarta.persistence.MappedSuperclass;
 import java.time.Instant;
+import java.util.Locale;
+import java.util.Map;
+import java.util.function.Function;
 import java.util.UUID;
 import org.hibernate.annotations.CreationTimestamp;
 
@@ -51,6 +54,27 @@ abstract class CatalogContent {
 	@CreationTimestamp
 	@Column(nullable = false, updatable = false)
 	private Instant createdAt;
+
+	/** Each subclass maps its own translation table, keyed by language. */
+	abstract Map<String, ContentTranslation> translations();
+
+	String getName(Locale locale) {
+		return translated(locale, ContentTranslation::getName, name);
+	}
+
+	String getDescription(Locale locale) {
+		return translated(locale, ContentTranslation::getDescription, description);
+	}
+
+	String getGenre(Locale locale) {
+		return translated(locale, ContentTranslation::getGenre, genre);
+	}
+
+	private String translated(Locale locale, Function<ContentTranslation, String> field, String original) {
+		ContentTranslation translation = translations().get(locale.getLanguage());
+		String text = translation == null ? null : field.apply(translation);
+		return text == null ? original : text;
+	}
 
 	UUID getId() {
 		return id;

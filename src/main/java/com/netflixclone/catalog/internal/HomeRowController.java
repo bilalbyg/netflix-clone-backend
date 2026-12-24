@@ -1,6 +1,7 @@
 package com.netflixclone.catalog.internal;
 
 import java.util.List;
+import java.util.Locale;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -18,7 +19,7 @@ class HomeRowController {
 
 	@GetMapping("/rows")
 	@Transactional(readOnly = true)
-	List<HomeRowResponse> rows() {
-		return rows.findAllByOrderByPosition().stream().map(HomeRowResponse::from).toList();
+	List<HomeRowResponse> rows(Locale locale) {
+		return rows.findAllByOrderByPosition().stream().map(row -> HomeRowResponse.from(row, locale)).toList();
 	}
 }

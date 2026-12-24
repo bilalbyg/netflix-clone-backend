@@ -1,6 +1,10 @@
 package com.netflixclone.catalog.internal;
 
+import jakarta.persistence.CollectionTable;
+import jakarta.persistence.Column;
+import jakarta.persistence.ElementCollection;
 import jakarta.persistence.Entity;
+import jakarta.persistence.MapKeyColumn;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
@@ -8,6 +12,9 @@ import jakarta.persistence.OneToMany;
 import jakarta.persistence.OrderBy;
 import jakarta.persistence.Table;
 import java.util.List;
+import java.util.HashMap;
+import java.util.Locale;
+import java.util.Map;
 import java.util.UUID;
 
 @Entity
@@ -17,6 +24,12 @@ class HomeRow {
 	@Id
 	@GeneratedValue
 	private UUID id;
+
+	@ElementCollection
+	@CollectionTable(name = "home_row_translation", joinColumns = @JoinColumn(name = "row_id"))
+	@MapKeyColumn(name = "locale", length = 2)
+	@Column(name = "title", length = 200)
+	private Map<String, String> titles = new HashMap<>();
 
 	private String title;
 
@@ -34,8 +47,8 @@ class HomeRow {
 		return id;
 	}
 
-	String getTitle() {
-		return title;
+	String getTitle(Locale locale) {
+		return titles.getOrDefault(locale.getLanguage(), title);
 	}
 
 	RowLayout getLayout() {
