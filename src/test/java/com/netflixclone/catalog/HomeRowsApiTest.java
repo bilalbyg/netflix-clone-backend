@@ -30,7 +30,7 @@ class HomeRowsApiTest {
 	void should_return_the_home_rows_in_order_with_movies_and_series_mixed() throws Exception {
 		// Given the seeded catalog
 		// When
-		mvc.perform(get("/api/v1/catalog/rows"))
+		mvc.perform(get("/api/v1/catalog/rows").header("Accept-Language", "tr"))
 				// Then
 				.andExpect(status().isOk())
 				.andExpect(jsonPath("$", hasSize(48)))

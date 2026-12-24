@@ -32,7 +32,7 @@ class FeaturedContentApiTest {
 	void should_return_the_featured_series_with_its_banner_details() throws Exception {
 		// Given the seeded catalog
 		// When
-		mvc.perform(get("/api/v1/catalog/featured"))
+		mvc.perform(get("/api/v1/catalog/featured").header("Accept-Language", "tr"))
 				// Then
 				.andExpect(status().isOk())
 				.andExpect(jsonPath("$.type").value("SERIES"))
@@ -51,7 +51,7 @@ class FeaturedContentApiTest {
 		jdbc.update("update movie set featured = true where name = 'Sintel'");
 
 		// When
-		mvc.perform(get("/api/v1/catalog/featured"))
+		mvc.perform(get("/api/v1/catalog/featured").header("Accept-Language", "tr"))
 				// Then
 				.andExpect(status().isOk())
 				.andExpect(jsonPath("$.type").value("MOVIE"))
@@ -65,7 +65,7 @@ class FeaturedContentApiTest {
 		jdbc.update("update series set featured = false");
 
 		// When
-		mvc.perform(get("/api/v1/catalog/featured"))
+		mvc.perform(get("/api/v1/catalog/featured").header("Accept-Language", "tr"))
 				// Then
 				.andExpect(status().isNotFound());
 	}
