@@ -8,5 +8,6 @@ import org.springframework.boot.context.properties.bind.DefaultValue;
 record IdentityProperties(
 		String jwtSecret,
 		@DefaultValue("15m") Duration accessTokenLifetime,
-		@DefaultValue("7d") Duration refreshTokenLifetime) {
+		@DefaultValue("7d") Duration refreshTokenLifetime,
+		@DefaultValue("20s") Duration refreshTokenGracePeriod) {
 }
