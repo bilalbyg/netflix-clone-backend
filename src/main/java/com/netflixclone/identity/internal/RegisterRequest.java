@@ -1,5 +1,6 @@
 package com.netflixclone.identity.internal;
 
+import jakarta.validation.Valid;
 import jakarta.validation.constraints.AssertTrue;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
@@ -9,7 +10,8 @@ import java.nio.charset.StandardCharsets;
 
 record RegisterRequest(
 		@NotBlank @Email @Size(max = 254) String email,
-		@NotNull @Size(min = 8) String password) {
+		@NotNull @Size(min = 8) String password,
+		@NotNull @Valid DeviceRequest device) {
 
 	RegisterRequest {
 		email = email == null ? null : email.strip();

@@ -31,3 +31,7 @@ management:
     web:
       exposure:
         include: health,info,modulith
+
+identity:
+  # At least 32 bytes. Left empty, the app creates a random key on every start.
+  jwt-secret: ${JWT_SECRET:}

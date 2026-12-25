@@ -39,6 +39,10 @@ class Account {
 		return id;
 	}
 
+	String getPasswordHash() {
+		return passwordHash;
+	}
+
 	String getEmail() {
 		return email;
 	}
