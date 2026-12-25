@@ -43,6 +43,7 @@ sample-videos/
 ### Planning notes (local) ###
 TODO.md
 FIXME.md
+N2ME.md
 
 ### Environment / secrets ###
 .env.*
