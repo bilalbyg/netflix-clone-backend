@@ -1,0 +1,6 @@
+# Only for local development; `./gradlew bootRun` activates this profile.
+identity:
+  # Created at start if the email does not exist. The password is public: never use this profile on a server.
+  local-account:
+    email: admin@example.com
+    password: admin-password

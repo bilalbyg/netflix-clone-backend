@@ -55,6 +55,14 @@ dependencyManagement {
 	}
 }
 
+// Yerel test hesabı yalnızca `local` profilinde oluşur. Paketlenen jar ve testler bu profili açmaz.
+// Ortam değişkeni veya komut satırı bir profil verdiyse o geçerlidir, `local` eklenmez.
+tasks.bootRun {
+	val givenProfile = providers.systemProperty("spring.profiles.active")
+		.orElse(providers.environmentVariable("SPRING_PROFILES_ACTIVE"))
+	systemProperty("spring.profiles.active", givenProfile.getOrElse("local"))
+}
+
 // Hızlı TDD döngüsü: `./gradlew test` yalnızca Docker gerektirmeyen testleri çalıştırır.
 // Testcontainers ile gerçek bağımlılık başlatan testler @Tag("integration") taşır
 // ve `./gradlew integrationTest` ile çalışır. `./gradlew check` ikisini birden çalıştırır.

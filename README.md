@@ -14,6 +14,7 @@ docker compose up -d --wait   # PostgreSQL :5432, MinIO :9000 (konsol :9001); --
 ```
 - OpenAPI: http://localhost:8080/api-docs · Swagger UI: http://localhost:8080/swagger-ui.html
 - Modül yapısı: http://localhost:8080/actuator/modulith
+- Yerel test hesabı: `admin@example.com` / `admin-password`. Yalnızca `local` profilinde oluşur; `bootRun` başka profil verilmediyse bu profili açar, IDE'den başlatırken `local` profilini elle seç. Veritabanı localhost'ta değilse hesap oluşturulmaz. Sunucuda kullanma.
 
 ## Testler
 | Komut | Ne çalıştırır |
