@@ -4,7 +4,18 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/), sürümler: [SemVer](ht
 
 ## [Yayınlanmadı]
 
+### Düzeltildi
+- Oturum açılamazsa kayıt geri alınır, yarım kalan hesap oluşmaz.
+- `Session` ve `SessionResponse` metne çevrilince token göstermez.
+- `bootRun`, ortamdan veya komut satırından verilen profili ezmez. Yerel test hesabı yalnızca localhost'taki veritabanında oluşur.
+
 ### Eklendi
+- Deneme sınırları, aşılınca 429 (`too_many_attempts`): girişte adres ve e-posta başına 15 dakikada 5, adres başına 50, e-posta başına 100; kayıtta adres başına saatte 10. Sayaçlar bellekte durur, süresi dolanlar silinir.
+- Yanıtı kaybolan yenileme 20 saniye içinde aynı token ile tekrarlanabilir (`V13`).
+- Giriş ve kayıt, tarayıcının cookie'sindeki eski oturumu da kapatır.
+- `POST /api/v1/auth/refresh`: tek kullanımlık refresh token ile oturumu yeniler; kullanılmış token gelirse cihazın oturumunu kapatır (`V12`).
+- `POST /api/v1/auth/logout`: cihazın refresh token'larını ve cookie'sini siler, 204 döner.
+- Yerel test hesabı `admin@example.com` / `admin-password`: yalnızca `local` profilinde, açılışta oluşur. `./gradlew bootRun` bu profili açar; jar ve testler açmaz.
 - İstek dili `Accept-Language` başlığından belirlenir (tr, en, fr; ADR 0008). `/catalog/featured` ve `/catalog/rows` istenen dilde döner; örnek katalog en ve fr çevirileriyle gelir.
 - `docker-compose.yml` içinde pgAdmin, http://localhost:5050 (ADR 0007).
 - `catalog`: ayrı `movie` ve `series` tabloları, örnek veri ve `GET /api/v1/catalog/featured` (ADR 0006). Banner için tür, yıl, yaş sınırı, görsel ve sezon sayısı sütunları; öne çıkan içerik Caminandes.
