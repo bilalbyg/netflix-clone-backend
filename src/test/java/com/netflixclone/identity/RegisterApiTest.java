@@ -38,7 +38,8 @@ class RegisterApiTest {
 		return mvc.perform(post("/api/v1/auth/register")
 				.contentType(MediaType.APPLICATION_JSON)
 				.content("""
-						{"email": "%s", "password": "%s"}
+						{"email": "%s", "password": "%s", "device":
+						 {"deviceId": "11111111-1111-4111-8111-111111111111", "platform": "WEB", "appVersion": "1.0.0"}}
 						""".formatted(email, password)));
 	}
 
@@ -49,10 +50,11 @@ class RegisterApiTest {
 		register("  Ada@Example.com ", "correct-horse")
 				// Then
 				.andExpect(status().isCreated())
-				.andExpect(jsonPath("$.id").isNotEmpty())
-				.andExpect(jsonPath("$.email").value("ada@example.com"))
-				.andExpect(jsonPath("$.password").doesNotExist())
-				.andExpect(jsonPath("$.passwordHash").doesNotExist());
+				.andExpect(jsonPath("$.account.id").isNotEmpty())
+				.andExpect(jsonPath("$.account.email").value("ada@example.com"))
+				.andExpect(jsonPath("$.account.password").doesNotExist())
+				.andExpect(jsonPath("$.account.passwordHash").doesNotExist())
+				.andExpect(jsonPath("$.accessToken").isNotEmpty());
 
 		String hash = jdbc.queryForObject(
 				"select password_hash from account where email = 'ada@example.com'", String.class);
