@@ -1,0 +1,6 @@
+# Read by every test, on top of the application.yml of the app.
+identity:
+  limits:
+    # All requests of MockMvc come from one address and the counters outlive a test.
+    logins-per-address: 10000
+    registrations-per-address: 10000

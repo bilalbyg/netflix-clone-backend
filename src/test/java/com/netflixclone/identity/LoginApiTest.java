@@ -146,4 +146,36 @@ class LoginApiTest {
 				// Then
 				.andExpect(status().isBadRequest());
 	}
+
+	@Test
+	void should_refuse_every_login_after_five_wrong_passwords() throws Exception {
+		// Given an account of its own, because the attempts are kept in memory and outlive the test
+		send("register", "locked-out@example.com", "correct-horse", device("WEB")).andExpect(status().isCreated());
+		for (String email : new String[] {"locked-out@example.com", "LOCKED-OUT@example.com", " locked-out@example.com",
+				"Locked-Out@Example.com", "locked-out@example.com "}) {
+			send("login", email, "wrong-password", device("WEB")).andExpect(status().isUnauthorized());
+		}
+
+		// When even the correct password arrives
+		send("login", "locked-out@example.com", "correct-horse", device("WEB"))
+				// Then
+				.andExpect(status().isTooManyRequests())
+				.andExpect(jsonPath("$.code").value("too_many_attempts"));
+	}
+
+	@Test
+	void should_count_from_zero_again_after_a_successful_login() throws Exception {
+		// Given
+		send("register", "alan@example.com", "correct-horse", device("WEB")).andExpect(status().isCreated());
+		for (int i = 0; i < 4; i++) {
+			send("login", "alan@example.com", "wrong-password", device("WEB")).andExpect(status().isUnauthorized());
+		}
+		send("login", "alan@example.com", "correct-horse", device("WEB")).andExpect(status().isOk());
+
+		// When
+		send("login", "alan@example.com", "wrong-password", device("WEB"))
+				// Then
+				.andExpect(status().isUnauthorized());
+		send("login", "alan@example.com", "correct-horse", device("WEB")).andExpect(status().isOk());
+	}
 }
