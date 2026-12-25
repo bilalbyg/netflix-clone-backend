@@ -1,5 +1,6 @@
 package com.netflixclone.identity.internal;
 
+import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
 import java.time.Duration;
 import java.util.Optional;
@@ -26,23 +27,26 @@ class AuthController {
 	private final StartSession startSession;
 	private final RefreshSession refreshSession;
 	private final EndSession endSession;
+	private final RequestLimits limits;
 	private final IdentityProperties properties;
 
 	AuthController(SignUp signUp, VerifyCredentials verifyCredentials, StartSession startSession,
-			RefreshSession refreshSession, EndSession endSession,
+			RefreshSession refreshSession, EndSession endSession, RequestLimits limits,
 			IdentityProperties properties) {
 		this.signUp = signUp;
 		this.verifyCredentials = verifyCredentials;
 		this.startSession = startSession;
 		this.refreshSession = refreshSession;
 		this.endSession = endSession;
+		this.limits = limits;
 		this.properties = properties;
 	}
 
 	@PostMapping("/register")
 	@ResponseStatus(HttpStatus.CREATED)
 	ResponseEntity<SessionResponse> register(@Valid @RequestBody RegisterRequest request,
-			@CookieValue(name = REFRESH_COOKIE, required = false) String replacedCookie) {
+			@CookieValue(name = REFRESH_COOKIE, required = false) String replacedCookie, HttpServletRequest http) {
+		limits.checkRegistration(http.getRemoteAddr());
 		Session session = signUp.signUp(request);
 		endReplacedSession(replacedCookie);
 		return respond(HttpStatus.CREATED, session);
@@ -50,8 +54,8 @@ class AuthController {
 
 	@PostMapping("/login")
 	ResponseEntity<SessionResponse> login(@Valid @RequestBody LoginRequest request,
-			@CookieValue(name = REFRESH_COOKIE, required = false) String replacedCookie) {
-		Account account = verifyCredentials.verify(request.email(), request.password());
+			@CookieValue(name = REFRESH_COOKIE, required = false) String replacedCookie, HttpServletRequest http) {
+		Account account = verifyCredentials.verify(request.email(), request.password(), http.getRemoteAddr());
 		Session session = startSession.start(account, request.device());
 		endReplacedSession(replacedCookie);
 		return respond(HttpStatus.OK, session);

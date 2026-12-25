@@ -3,6 +3,7 @@ package com.netflixclone.identity.internal;
 import com.nimbusds.jose.jwk.source.ImmutableSecret;
 import java.nio.charset.StandardCharsets;
 import java.security.SecureRandom;
+import java.time.Clock;
 import javax.crypto.SecretKey;
 import javax.crypto.spec.SecretKeySpec;
 import org.slf4j.Logger;
@@ -19,6 +20,11 @@ class IdentityConfiguration {
 
 	private static final Logger log = LoggerFactory.getLogger(IdentityConfiguration.class);
 	private static final int KEY_BYTES = 32;
+
+	@Bean
+	RequestLimits requestLimits(IdentityProperties properties) {
+		return new RequestLimits(properties.limits(), Clock.systemUTC());
+	}
 
 	@Bean
 	SecretKey jwtKey(IdentityProperties properties) {

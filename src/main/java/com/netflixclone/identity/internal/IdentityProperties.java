@@ -9,5 +9,16 @@ record IdentityProperties(
 		String jwtSecret,
 		@DefaultValue("15m") Duration accessTokenLifetime,
 		@DefaultValue("7d") Duration refreshTokenLifetime,
-		@DefaultValue("20s") Duration refreshTokenGracePeriod) {
+		@DefaultValue("20s") Duration refreshTokenGracePeriod,
+		@DefaultValue Limits limits) {
+
+	/** How often one client address, one email or both together may try within the window. */
+	record Limits(
+			@DefaultValue("5") int loginsPerAddressAndEmail,
+			@DefaultValue("50") int loginsPerAddress,
+			@DefaultValue("100") int loginsPerEmail,
+			@DefaultValue("15m") Duration loginWindow,
+			@DefaultValue("10") int registrationsPerAddress,
+			@DefaultValue("1h") Duration registrationWindow) {
+	}
 }

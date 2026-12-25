@@ -26,6 +26,11 @@ springdoc:
   swagger-ui:
     path: /swagger-ui.html
 
+server:
+  # The client address is used to limit logins. A forwarded header can be sent by anyone, so it is ignored
+  # until a trusted proxy is configured.
+  forward-headers-strategy: none
+
 management:
   endpoints:
     web:
