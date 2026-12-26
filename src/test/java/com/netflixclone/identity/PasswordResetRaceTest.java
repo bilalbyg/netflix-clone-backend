@@ -4,9 +4,11 @@ import static com.netflixclone.identity.AuthRequests.atOnce;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import java.util.List;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 
 /** The exercise in docs/learning/password-reset-race.md. Red until ResetPassword.reset is fixed. */
+@Tag("exercise")
 class PasswordResetRaceTest extends IdentityApiTest {
 
 	private int reset(String token, String password) throws Exception {

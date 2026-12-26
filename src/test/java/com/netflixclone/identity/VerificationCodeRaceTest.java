@@ -7,9 +7,11 @@ import com.jayway.jsonpath.JsonPath;
 import java.util.Collections;
 import java.util.List;
 import java.util.concurrent.Callable;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 
 /** Exercise 1 in docs/learning/identity-races.md. Red until VerifyEmail.verify is fixed. */
+@Tag("exercise")
 class VerificationCodeRaceTest extends IdentityApiTest {
 
 	@Test

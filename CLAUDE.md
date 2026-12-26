@@ -18,6 +18,7 @@ Run from this directory. Java 21 is required. On Windows Git Bash set `JAVA_HOME
 | Fast tests, no Docker | `./gradlew test` |
 | Integration tests, need Docker | `./gradlew integrationTest` |
 | All tests | `./gradlew check` |
+| Open race condition exercises, red on purpose | `./gradlew exercises`. The user solves them by hand, see `docs/learning/`; do not fix them |
 | One test class | `./gradlew test --tests "com.netflixclone.identity.RegisterUserTest"` |
 | Coverage report | `./gradlew jacocoTestReport` then open `build/reports/jacoco/test/html/index.html` |
 | Sample videos | `./scripts/download-sample-videos.sh` |

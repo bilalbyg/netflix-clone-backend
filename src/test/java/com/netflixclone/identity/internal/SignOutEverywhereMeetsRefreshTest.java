@@ -23,6 +23,7 @@ import org.springframework.transaction.support.TransactionTemplate;
 
 /** Exercise 2 in docs/learning/identity-races.md. Red until EndAccountSessions is fixed. */
 @Tag("integration")
+@Tag("exercise")
 @SpringBootTest
 @Import(TestcontainersConfiguration.class)
 class SignOutEverywhereMeetsRefreshTest {

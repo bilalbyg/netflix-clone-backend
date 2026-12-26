@@ -22,4 +22,5 @@ TDD, saniyeler süren bir geri bildirim döngüsü ister. Testcontainers ile ger
 
 ## Sonuçlar
 - Yeni entegrasyon testi yazarken `@Tag("integration")` unutulmamalı. `CLAUDE.md` bunu hatırlatır.
+- 2026-12-26: çözülmeyi bekleyen yarış durumu testleri `@Tag("exercise")` taşır ve `check` yerine `./gradlew exercises` ile çalışır. Bilinen kırmızılar yeni bir hatayı gizlemesin diye; çözülünce etiket silinir.
 - `jacocoTestReport`, test görevlerine bağımlı değildir; önce testler çalıştırılmalı.

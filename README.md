@@ -23,6 +23,7 @@ docker compose up -d --wait   # PostgreSQL :5432, MinIO :9000 (konsol :9001), Ma
 | `./gradlew test` | Docker gerektirmeyen hızlı testler (birim, dilim, mimari) |
 | `./gradlew integrationTest` | `@Tag("integration")` ile işaretli, Testcontainers kullanan testler |
 | `./gradlew check` | İkisi birden |
+| `./gradlew exercises` | Çözülmeyi bekleyen yarış durumu testleri, bilerek kırmızı (`docs/learning/`) |
 | `./gradlew jacocoTestReport` | Kapsam raporu: `build/reports/jacoco/` |
 
 ## Sorun giderme

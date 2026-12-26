@@ -82,10 +82,23 @@ val integrationTest = tasks.register<Test>("integrationTest") {
 	classpath = sourceSets.test.get().runtimeClasspath
 	useJUnitPlatform {
 		includeTags("integration")
+		excludeTags("exercise")
 	}
 	shouldRunAfter(tasks.test)
 	// Each fork starts its own PostgreSQL container and application contexts.
 	maxParallelForks = 2
+}
+
+// Bilinen ve henüz çözülmemiş yarış durumlarının testleri; çözülene kadar kırmızıdır, bu yüzden `check` çalıştırmaz.
+// Çözülen testten @Tag("exercise") silinir ve test `check` içine girer. Bkz. docs/learning.
+tasks.register<Test>("exercises") {
+	description = "Çözülmeyi bekleyen yarış durumu alıştırmalarını çalıştırır."
+	group = "verification"
+	testClassesDirs = sourceSets.test.get().output.classesDirs
+	classpath = sourceSets.test.get().runtimeClasspath
+	useJUnitPlatform {
+		includeTags("exercise")
+	}
 }
 
 tasks.check {
