@@ -39,7 +39,7 @@ docker compose up -d --wait   # PostgreSQL :5432, MinIO :9000 (konsol :9001), Ma
 ```bash
 ./scripts/load-catalog-images.sh   # indirir, boyutlandırır, MinIO'ya yükler; Node 22+ ve çalışan MinIO ister
 ```
-Yeni kurulumda bir kez çalıştırılır, tekrarı zararsızdır. Çalıştırılmazsa kartlar renkli yer tutucu gösterir. Kaynak, yazar ve lisanslar: `scripts/catalog-images/manifest.json`.
+Yeni kurulumda bir kez çalıştırılır, tekrarı zararsızdır. Çalıştırılmazsa kartlar renkli yer tutucu gösterir. Dört filmin önizleme videosunu da yükler. Kaynak, yazar ve lisanslar: `scripts/catalog-images/manifest.json` ve `previews.json`.
 
 ## Örnek videolar
 ```bash

@@ -1,0 +1,54 @@
+[
+  {
+    "type": "movie",
+    "title": "Big Buck Bunny",
+    "file": "big-buck-bunny.webm",
+    "content": "Official trailer",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Big_Buck_Bunny_Trailer_1080p.ogv",
+    "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/transcoded/1/18/Big_Buck_Bunny_Trailer_1080p.ogv/Big_Buck_Bunny_Trailer_1080p.ogv.480p.vp9.webm",
+    "author": "Blender Foundation",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+    "credit": "© Blender Foundation, CC BY 3.0",
+    "sha256": "909181bce8233fa7b325cd38c72e0b44b5871ca13d2628a0ed73343e652ff46e"
+  },
+  {
+    "type": "movie",
+    "title": "Sintel",
+    "file": "sintel.mp4",
+    "content": "Official trailer",
+    "sourcePage": "https://durian.blender.org/",
+    "downloadUrl": "https://download.blender.org/durian/trailer/sintel_trailer-480p.mp4",
+    "author": "Blender Foundation",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+    "credit": "© Blender Foundation, CC BY 3.0",
+    "sha256": "b670602fa00934ca27c4351bb0efe7ea7a07fae57284e44226025eeed7c51254"
+  },
+  {
+    "type": "movie",
+    "title": "Tears of Steel",
+    "file": "tears-of-steel.webm",
+    "content": "One minute clip of the film, there is no small official trailer",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Tears_of_Steel_clip.ogv",
+    "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/transcoded/8/88/Tears_of_Steel_clip.ogv/Tears_of_Steel_clip.ogv.480p.vp9.webm",
+    "author": "Blender Foundation",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+    "credit": "© Blender Foundation, CC BY 3.0",
+    "sha256": "24e5a464fbf10208afbfef58ee42c9b08c4bb7641608a303acac2f09559ea2fc"
+  },
+  {
+    "type": "series",
+    "title": "Caminandes",
+    "file": "caminandes.webm",
+    "content": "The whole first episode, Llama Drama",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Caminandes-_Llama_Drama_-_Short_Movie.ogv",
+    "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/transcoded/d/d0/Caminandes-_Llama_Drama_-_Short_Movie.ogv/Caminandes-_Llama_Drama_-_Short_Movie.ogv.480p.vp9.webm",
+    "author": "Pablo Vazquez, Beorn Leonard, Francesco Siddi, music by Jan Morgenstern",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+    "credit": "© P. Vazquez, B. Leonard, F. Siddi, CC BY 3.0",
+    "sha256": "d30c326b12fa69506c0ce386413392473c29421f73c8fc3273d237a2dbe1bb2d"
+  }
+]

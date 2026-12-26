@@ -1,7 +1,9 @@
 package com.netflixclone.catalog;
 
 import static org.hamcrest.Matchers.everyItem;
+import static org.hamcrest.Matchers.greaterThan;
 import static org.hamcrest.Matchers.is;
+import static org.hamcrest.Matchers.nullValue;
 import static org.hamcrest.Matchers.hasItems;
 import static org.hamcrest.Matchers.hasSize;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
@@ -72,5 +74,22 @@ class HomeRowsApiTest {
 				.andExpect(jsonPath("$[*].items[?(@.title == 'Sintel')].imageCredit",
 						hasItems("© Blender Foundation, CC BY 3.0")))
 				.andExpect(jsonPath("$[0].items[0].imageCredit").doesNotExist());
+	}
+
+	@Test
+	void should_describe_what_the_preview_of_a_card_shows() throws Exception {
+		// Given the seeded catalog
+		// When
+		mvc.perform(get("/api/v1/catalog/rows").header("Accept-Language", "tr"))
+				// Then
+				.andExpect(status().isOk())
+				.andExpect(jsonPath("$[*].items[?(@.title == 'Sintel')].previewUrl",
+						hasItems("/images/catalog-previews/sintel.mp4")))
+				.andExpect(jsonPath("$[*].items[?(@.title == 'Sintel')].previewCredit",
+						hasItems("© Blender Foundation, CC BY 3.0")))
+				.andExpect(jsonPath("$[*].items[?(@.title == 'Sintel')].releaseYear", hasItems(2010)))
+				.andExpect(jsonPath("$[*].items[?(@.type == 'SERIES')].seasonCount", everyItem(greaterThan(0))))
+				.andExpect(jsonPath("$[*].items[?(@.type == 'MOVIE')].seasonCount", everyItem(nullValue())))
+				.andExpect(jsonPath("$[0].items[0].previewUrl").doesNotExist());
 	}
 }

@@ -1,11 +1,10 @@
-// Fills the public catalog-images bucket from manifest.json. Safe to run again: unchanged pictures are skipped.
+// Fills the public buckets catalog-images and catalog-previews from the manifests. Safe to run again: unchanged files are skipped.
 import { createHash } from 'node:crypto'
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { Client } from 'minio'
 import { fingerprint, toWebp } from './image.mjs'
 
-const BUCKET = 'catalog-images'
 const FINGERPRINT = 'fingerprint'
 const CACHE = join(import.meta.dirname, '.cache')
 // Sources are asked one at a time and slowly.
@@ -24,24 +23,24 @@ const minio = new Client({
   secretKey: process.env.MINIO_ROOT_PASSWORD ?? 'netflix-secret',
 })
 
-/** Anyone may read a picture whose name they know. Listing and writing stay closed. */
-async function prepareBucket() {
-  if (!(await minio.bucketExists(BUCKET))) await minio.makeBucket(BUCKET)
+/** Anyone may read a file whose name they know. Listing and writing stay closed. */
+async function prepareBucket(bucket) {
+  if (!(await minio.bucketExists(bucket))) await minio.makeBucket(bucket)
   await minio.setBucketPolicy(
-    BUCKET,
+    bucket,
     JSON.stringify({
       Version: '2012-10-17',
       Statement: [
-        { Effect: 'Allow', Principal: { AWS: ['*'] }, Action: ['s3:GetObject'], Resource: [`arn:aws:s3:::${BUCKET}/*`] },
+        { Effect: 'Allow', Principal: { AWS: ['*'] }, Action: ['s3:GetObject'], Resource: [`arn:aws:s3:::${bucket}/*`] },
       ],
     }),
   )
 }
 
-async function isCurrent(entry) {
+async function isCurrent(bucket, entry, mark) {
   try {
-    const { metaData } = await minio.statObject(BUCKET, entry.file)
-    return metaData[FINGERPRINT] === fingerprint(entry)
+    const { metaData } = await minio.statObject(bucket, entry.file)
+    return metaData[FINGERPRINT] === mark
   } catch (error) {
     if (error.code === 'NotFound' || error.code === 'NoSuchKey') return false
     throw error
@@ -60,7 +59,7 @@ async function download(url) {
   }
 }
 
-/** Returns the original, from the local cache when it is there, and refuses one that is not the reviewed picture. */
+/** Returns the original, from the local cache when it is there, and refuses one that is not the reviewed file. */
 async function original(entry) {
   const cached = join(CACHE, entry.sha256)
   const known = await readFile(cached).catch(() => null)
@@ -73,29 +72,40 @@ async function original(entry) {
   return data
 }
 
-const manifest = JSON.parse(await readFile(join(import.meta.dirname, 'manifest.json'), 'utf8'))
-await mkdir(CACHE, { recursive: true })
-await prepareBucket()
+/** Uploads every entry of a manifest. mark changes when the entry has to be uploaded again. */
+async function fill(bucket, manifestFile, { mark, convert, contentType }) {
+  const manifest = JSON.parse(await readFile(join(import.meta.dirname, manifestFile), 'utf8'))
+  await prepareBucket(bucket)
 
-const failures = []
-let uploaded = 0
-for (const [index, entry] of manifest.entries()) {
-  const label = `[${index + 1}/${manifest.length}] ${entry.title}`
-  try {
-    if (await isCurrent(entry)) continue
-    const webp = await toWebp(await original(entry), entry)
-    await minio.putObject(BUCKET, entry.file, webp, webp.length, {
-      'Content-Type': 'image/webp',
-      'Cache-Control': 'public, max-age=3600',
-      [`X-Amz-Meta-${FINGERPRINT}`]: fingerprint(entry),
-    })
-    uploaded++
-    console.log(`${label}: ${Math.round(webp.length / 1000)} KB`)
-  } catch (error) {
-    failures.push(entry.title)
-    console.error(`${label}: ${error.message}`)
+  let uploaded = 0
+  let failed = 0
+  for (const [index, entry] of manifest.entries()) {
+    const label = `[${index + 1}/${manifest.length}] ${entry.title}`
+    try {
+      if (await isCurrent(bucket, entry, mark(entry))) continue
+      const data = await convert(await original(entry), entry)
+      await minio.putObject(bucket, entry.file, data, data.length, {
+        'Content-Type': contentType(entry),
+        'Cache-Control': 'public, max-age=3600',
+        [`X-Amz-Meta-${FINGERPRINT}`]: mark(entry),
+      })
+      uploaded++
+      console.log(`${label}: ${Math.round(data.length / 1000)} KB`)
+    } catch (error) {
+      failed++
+      console.error(`${label}: ${error.message}`)
+    }
   }
+
+  console.log(`${bucket}: ${uploaded} uploaded, ${manifest.length - uploaded - failed} already current, ${failed} failed`)
+  if (failed) process.exitCode = 1
 }
 
-console.log(`${uploaded} uploaded, ${manifest.length - uploaded - failures.length} already current, ${failures.length} failed`)
-if (failures.length) process.exitCode = 1
+await mkdir(CACHE, { recursive: true })
+await fill('catalog-images', 'manifest.json', { mark: fingerprint, convert: toWebp, contentType: () => 'image/webp' })
+// Videos are stored as they come.
+await fill('catalog-previews', 'previews.json', {
+  mark: (entry) => entry.sha256,
+  convert: (data) => data,
+  contentType: (entry) => (entry.file.endsWith('.mp4') ? 'video/mp4' : 'video/webm'),
+})

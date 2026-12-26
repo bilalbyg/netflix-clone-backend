@@ -47,6 +47,13 @@ abstract class CatalogContent {
 	@Column(length = 300)
 	private String imageCredit;
 
+	/** A short video for the card. Most titles have none. */
+	@Column(length = 500)
+	private String previewUrl;
+
+	@Column(length = 300)
+	private String previewCredit;
+
 	private boolean featured;
 
 	private boolean top10;
@@ -126,5 +133,13 @@ abstract class CatalogContent {
 
 	String getImageCredit() {
 		return imageCredit;
+	}
+
+	String getPreviewUrl() {
+		return previewUrl;
+	}
+
+	String getPreviewCredit() {
+		return previewCredit;
 	}
 }

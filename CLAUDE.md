@@ -22,7 +22,7 @@ Run from this directory. Java 21 is required. On Windows Git Bash set `JAVA_HOME
 | One test class | `./gradlew test --tests "com.netflixclone.identity.RegisterUserTest"` |
 | Coverage report | `./gradlew jacocoTestReport` then open `build/reports/jacoco/test/html/index.html` |
 | Sample videos | `./scripts/download-sample-videos.sh` |
-| Catalog pictures into MinIO | `./scripts/load-catalog-images.sh` |
+| Catalog pictures and preview videos into MinIO | `./scripts/load-catalog-images.sh` |
 
 Useful URLs while the app runs: `/api-docs` (OpenAPI), `/swagger-ui.html`, `/actuator/health`, `/actuator/modulith`.
 
