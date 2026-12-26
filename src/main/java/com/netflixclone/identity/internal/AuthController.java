@@ -27,18 +27,20 @@ class AuthController {
 	private final StartSession startSession;
 	private final RefreshSession refreshSession;
 	private final EndSession endSession;
+	private final ResetPassword resetPassword;
 	private final VerifyEmail verifyEmail;
 	private final RequestLimits limits;
 	private final IdentityProperties properties;
 
 	AuthController(SignUp signUp, VerifyCredentials verifyCredentials, StartSession startSession,
-			RefreshSession refreshSession, EndSession endSession, VerifyEmail verifyEmail,
-			RequestLimits limits, IdentityProperties properties) {
+			RefreshSession refreshSession, EndSession endSession, ResetPassword resetPassword,
+			VerifyEmail verifyEmail, RequestLimits limits, IdentityProperties properties) {
 		this.signUp = signUp;
 		this.verifyCredentials = verifyCredentials;
 		this.startSession = startSession;
 		this.refreshSession = refreshSession;
 		this.endSession = endSession;
+		this.resetPassword = resetPassword;
 		this.verifyEmail = verifyEmail;
 		this.limits = limits;
 		this.properties = properties;
@@ -106,6 +108,21 @@ class AuthController {
 		return ResponseEntity.noContent()
 				.header(HttpHeaders.SET_COOKIE, RefreshCookies.expired().toString())
 				.build();
+	}
+
+	/** Always answers the same, so it does not reveal which emails have an account. */
+	@PostMapping("/password/forgot")
+	@ResponseStatus(HttpStatus.NO_CONTENT)
+	void forgotPassword(@Valid @RequestBody ForgotPasswordRequest request, HttpServletRequest http, Locale locale) {
+		String email = request.email().strip().toLowerCase(Locale.ROOT);
+		limits.checkResetMail(http.getRemoteAddr(), email);
+		resetPassword.sendLink(email, locale);
+	}
+
+	@PostMapping("/password/reset")
+	@ResponseStatus(HttpStatus.NO_CONTENT)
+	void resetPassword(@Valid @RequestBody ResetPasswordRequest request) {
+		resetPassword.reset(request.token(), request.newPassword());
 	}
 
 	private static Optional<String> refreshToken(String cookieToken, RefreshTokenRequest request) {

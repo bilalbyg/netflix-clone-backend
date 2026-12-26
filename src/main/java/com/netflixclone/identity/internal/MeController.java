@@ -3,9 +3,12 @@ package com.netflixclone.identity.internal;
 import jakarta.validation.Valid;
 import java.util.Locale;
 import java.util.UUID;
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.oauth2.jwt.Jwt;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -20,11 +23,16 @@ class MeController {
 
 	private final AccountRepository accounts;
 	private final VerifyEmail verifyEmail;
+	private final ChangePassword changePassword;
+	private final EndAccountSessions endAccountSessions;
 	private final RequestLimits limits;
 
-	MeController(AccountRepository accounts, VerifyEmail verifyEmail, RequestLimits limits) {
+	MeController(AccountRepository accounts, VerifyEmail verifyEmail, ChangePassword changePassword,
+			EndAccountSessions endAccountSessions, RequestLimits limits) {
 		this.accounts = accounts;
 		this.verifyEmail = verifyEmail;
+		this.changePassword = changePassword;
+		this.endAccountSessions = endAccountSessions;
 		this.limits = limits;
 	}
 
@@ -57,6 +65,22 @@ class MeController {
 		}
 		limits.checkVerificationMail(account.getId());
 		verifyEmail.sendCode(account, locale);
+	}
+
+	@PostMapping("/password")
+	@ResponseStatus(HttpStatus.NO_CONTENT)
+	void changePassword(@AuthenticationPrincipal Jwt jwt, @Valid @RequestBody ChangePasswordRequest request) {
+		changePassword.change(accountId(jwt), UUID.fromString(jwt.getClaimAsString(AccessTokens.DEVICE_ID)),
+				request.currentPassword(), request.newPassword());
+	}
+
+	/** Signs out on every device, this one too. */
+	@DeleteMapping("/sessions")
+	ResponseEntity<Void> endSessions(@AuthenticationPrincipal Jwt jwt) {
+		endAccountSessions.endAll(accountId(jwt));
+		return ResponseEntity.noContent()
+				.header(HttpHeaders.SET_COOKIE, RefreshCookies.expired().toString())
+				.build();
 	}
 
 	/** The token outlives a deleted account by a few minutes. */
