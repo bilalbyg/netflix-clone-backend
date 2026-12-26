@@ -21,7 +21,7 @@ class SecretsInTextTest {
 	@Test
 	void should_not_print_the_tokens_of_a_session_response() {
 		// Given
-		SessionResponse response = new SessionResponse(new AccountResponse(UUID.randomUUID(), "ada@example.com"),
+		SessionResponse response = new SessionResponse(new AccountResponse(UUID.randomUUID(), "ada@example.com", true),
 				"secret-access", 900, "secret-refresh");
 
 		// When / Then

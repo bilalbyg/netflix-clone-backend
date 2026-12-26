@@ -15,11 +15,12 @@ import org.springframework.boot.jdbc.autoconfigure.JdbcConnectionDetails;
 class CreateLocalAccountTest {
 
 	private final RegisterAccount registerAccount = mock();
+	private final AccountRepository accounts = mock();
 	private final JdbcConnectionDetails database = mock();
 
 	private void start(String jdbcUrl) {
 		given(database.getJdbcUrl()).willReturn(jdbcUrl);
-		new CreateLocalAccount(registerAccount, database, "admin@example.com", "admin-password").run(null);
+		new CreateLocalAccount(registerAccount, accounts, database, "admin@example.com", "admin-password").run(null);
 	}
 
 	@ParameterizedTest
