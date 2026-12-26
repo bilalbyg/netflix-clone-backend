@@ -50,7 +50,7 @@ Aşılınca yanıt 429, `too_many_attempts`. Sayaçlar bellekte durur, yeniden b
 
 | Sınır | Varsayılan |
 |---|---|
-| Giriş, istemci adresi ve e-posta birlikte | 15 dakikada 5; başarılı giriş sıfırlar |
+| Giriş, istemci adresi ve e-posta birlikte | 15 dakikada 5; başarılı giriş ve parola sıfırlama sayacı temizler |
 | Giriş, istemci adresi (tüm e-postalar) | 15 dakikada 50; başarılı giriş de sayılır ve sıfırlamaz |
 | Giriş, e-posta (tüm adresler) | 15 dakikada 100; başarılı giriş de sayılır ve sıfırlamaz |
 | Kayıt, istemci adresi | saatte 10 |

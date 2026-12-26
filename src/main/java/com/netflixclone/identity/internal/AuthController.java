@@ -121,8 +121,10 @@ class AuthController {
 
 	@PostMapping("/password/reset")
 	@ResponseStatus(HttpStatus.NO_CONTENT)
-	void resetPassword(@Valid @RequestBody ResetPasswordRequest request) {
-		resetPassword.reset(request.token(), request.newPassword());
+	void resetPassword(@Valid @RequestBody ResetPasswordRequest request, HttpServletRequest http) {
+		String email = resetPassword.reset(request.token(), request.newPassword());
+		// After the commit, or a reset that fails would give new attempts.
+		limits.ownerProved(http.getRemoteAddr(), email);
 	}
 
 	private static Optional<String> refreshToken(String cookieToken, RefreshTokenRequest request) {

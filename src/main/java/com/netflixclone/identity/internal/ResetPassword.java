@@ -51,8 +51,9 @@ class ResetPassword {
 		});
 	}
 
+	/** Returns the email of the account. */
 	@Transactional
-	public void reset(String token, String newPassword) {
+	public String reset(String token, String newPassword) {
 		Instant now = Instant.now();
 		// TODO race condition, see docs/learning/password-reset-race.md
 		Optional<ResetToken> found = jdbc.sql(
@@ -72,5 +73,6 @@ class ResetPassword {
 		// Only the owner of the mailbox has the link, so it proves the email as well.
 		accounts.markEmailVerified(accountId, now);
 		endAccountSessions.endAll(accountId);
+		return accounts.findById(accountId).orElseThrow().getEmail();
 	}
 }

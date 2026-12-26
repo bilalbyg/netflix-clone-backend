@@ -27,7 +27,7 @@ class VerifyCredentials {
 		if (account == null || !matches) {
 			throw new InvalidCredentialsException();
 		}
-		limits.loginSucceeded(clientAddress, normalized);
+		limits.ownerProved(clientAddress, normalized);
 		return account;
 	}
 }

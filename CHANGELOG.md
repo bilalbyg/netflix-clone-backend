@@ -7,6 +7,7 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/), sürümler: [SemVer](ht
 ### Düzeltildi
 - Oturum açılamazsa kayıt geri alınır, yarım kalan hesap oluşmaz.
 - `Session` ve `SessionResponse` metne çevrilince token göstermez.
+- Parolasını sıfırlayan kullanıcı, önceki yanlış denemeler yüzünden 429 almadan giriş yapabilir.
 - `bootRun`, ortamdan veya komut satırından verilen profili ezmez. Yerel test hesabı yalnızca localhost'taki veritabanında oluşur.
 
 ### Eklendi

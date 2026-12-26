@@ -105,6 +105,24 @@ class PasswordApiTest extends IdentityApiTest {
 	}
 
 	@Test
+	void should_let_the_owner_sign_in_after_a_reset_when_the_login_attempts_were_used_up() throws Exception {
+		// Given
+		register();
+		mails.waitForMail(email, 1);
+		for (int i = 0; i < 5; i++) {
+			expectSignIn("wrong-password", 401);
+		}
+		expectSignIn(PASSWORD, 429);
+		forgot(email);
+
+		// When
+		reset(mails.waitForResetToken(email, 2), NEW_PASSWORD).andExpect(status().isNoContent());
+
+		// Then
+		expectSignIn(NEW_PASSWORD, 200);
+	}
+
+	@Test
 	void should_accept_a_reset_link_only_once() throws Exception {
 		register();
 		mails.waitForMail(email, 1);

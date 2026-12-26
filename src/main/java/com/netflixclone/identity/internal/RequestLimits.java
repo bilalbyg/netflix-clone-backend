@@ -44,8 +44,11 @@ class RequestLimits {
 		}
 	}
 
-	/** The other two keep counting, or an attacker could clear them by signing in to an own account. */
-	void loginSucceeded(String address, String email) {
+	/**
+	 * After a login or a password reset, which both prove that this is the owner. The other two keep
+	 * counting, or an attacker could clear them by signing in to an own account.
+	 */
+	void ownerProved(String address, String email) {
 		loginsByAddressAndEmail.reset(pair(address, email));
 	}
 
