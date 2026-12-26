@@ -13,6 +13,10 @@ import org.springframework.stereotype.Component;
 @Component
 class AccessTokens {
 
+	static final String ISSUER = "netflix-clone";
+	static final String DEVICE_ID = "device_id";
+	static final String EMAIL_VERIFIED = "email_verified";
+
 	private final JwtEncoder jwtEncoder;
 	private final IdentityProperties properties;
 
@@ -21,11 +25,12 @@ class AccessTokens {
 		this.properties = properties;
 	}
 
-	String create(UUID accountId, UUID clientDeviceId, Instant now) {
+	String create(Account account, UUID clientDeviceId, Instant now) {
 		JwtClaimsSet claims = JwtClaimsSet.builder()
-				.issuer("netflix-clone")
-				.subject(accountId.toString())
-				.claim("device_id", clientDeviceId.toString())
+				.issuer(ISSUER)
+				.subject(account.getId().toString())
+				.claim(DEVICE_ID, clientDeviceId.toString())
+				.claim(EMAIL_VERIFIED, account.isEmailVerified())
 				.issuedAt(now)
 				.expiresAt(now.plus(properties.accessTokenLifetime()))
 				.build();

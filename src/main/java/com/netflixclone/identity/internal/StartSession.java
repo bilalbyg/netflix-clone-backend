@@ -26,7 +26,7 @@ class StartSession {
 		UUID deviceRow = saveDevice(account.getId(), device);
 		sessions.end(deviceRow);
 		String refreshToken = sessions.addToken(deviceRow, now);
-		String accessToken = accessTokens.create(account.getId(), device.deviceId(), now);
+		String accessToken = accessTokens.create(account, device.deviceId(), now);
 		return new Session(account, device.platform(), accessToken, refreshToken);
 	}
 

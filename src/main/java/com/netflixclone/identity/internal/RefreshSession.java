@@ -38,7 +38,7 @@ class RefreshSession {
 		}
 		Account account = accounts.findById(device.accountId()).orElseThrow();
 		return Optional.of(new Session(account, device.platform(),
-				accessTokens.create(account.getId(), device.clientDeviceId(), now),
+				accessTokens.create(account, device.clientDeviceId(), now),
 				sessions.replaceToken(refreshToken, device.id(), now)));
 	}
 }

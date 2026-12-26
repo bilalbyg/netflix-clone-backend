@@ -1,5 +1,6 @@
 package com.netflixclone.identity.internal;
 
+import java.time.Instant;
 import java.util.regex.Pattern;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -21,14 +22,16 @@ class CreateLocalAccount implements ApplicationRunner {
 			"jdbc:postgresql://(localhost|127(\\.\\d{1,3}){3}|\\[::1])(:\\d+)?/.*");
 
 	private final RegisterAccount registerAccount;
+	private final AccountRepository accounts;
 	private final JdbcConnectionDetails database;
 	private final String email;
 	private final String password;
 
-	CreateLocalAccount(RegisterAccount registerAccount, JdbcConnectionDetails database,
+	CreateLocalAccount(RegisterAccount registerAccount, AccountRepository accounts, JdbcConnectionDetails database,
 			@Value("${identity.local-account.email}") String email,
 			@Value("${identity.local-account.password}") String password) {
 		this.registerAccount = registerAccount;
+		this.accounts = accounts;
 		this.database = database;
 		this.email = email;
 		this.password = password;
@@ -48,5 +51,7 @@ class CreateLocalAccount implements ApplicationRunner {
 		catch (EmailAlreadyRegisteredException e) {
 			// Created on an earlier start. Left as it is, because its password may have been changed.
 		}
+		// Nobody can read mails to this address, so no code could verify it.
+		accounts.findByEmail(email).ifPresent(account -> accounts.markEmailVerified(account.getId(), Instant.now()));
 	}
 }

@@ -27,6 +27,9 @@ class Account {
 	@Column(nullable = false, updatable = false)
 	private Instant createdAt;
 
+	/** Null until the user has proved that the email is theirs. */
+	private Instant emailVerifiedAt;
+
 	protected Account() {
 	}
 
@@ -45,5 +48,9 @@ class Account {
 
 	String getEmail() {
 		return email;
+	}
+
+	boolean isEmailVerified() {
+		return emailVerifiedAt != null;
 	}
 }

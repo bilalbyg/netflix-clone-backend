@@ -2,7 +2,7 @@ package com.netflixclone.identity.internal;
 
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
-import java.time.Duration;
+import java.util.Locale;
 import java.util.Optional;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
@@ -20,24 +20,26 @@ import org.springframework.web.bind.annotation.RestController;
 class AuthController {
 
 	static final String PATH = "/api/v1/auth";
-	private static final String REFRESH_COOKIE = "refresh_token";
+	private static final String REFRESH_COOKIE = RefreshCookies.NAME;
 
 	private final SignUp signUp;
 	private final VerifyCredentials verifyCredentials;
 	private final StartSession startSession;
 	private final RefreshSession refreshSession;
 	private final EndSession endSession;
+	private final VerifyEmail verifyEmail;
 	private final RequestLimits limits;
 	private final IdentityProperties properties;
 
 	AuthController(SignUp signUp, VerifyCredentials verifyCredentials, StartSession startSession,
-			RefreshSession refreshSession, EndSession endSession, RequestLimits limits,
-			IdentityProperties properties) {
+			RefreshSession refreshSession, EndSession endSession, VerifyEmail verifyEmail,
+			RequestLimits limits, IdentityProperties properties) {
 		this.signUp = signUp;
 		this.verifyCredentials = verifyCredentials;
 		this.startSession = startSession;
 		this.refreshSession = refreshSession;
 		this.endSession = endSession;
+		this.verifyEmail = verifyEmail;
 		this.limits = limits;
 		this.properties = properties;
 	}
@@ -45,19 +47,26 @@ class AuthController {
 	@PostMapping("/register")
 	@ResponseStatus(HttpStatus.CREATED)
 	ResponseEntity<SessionResponse> register(@Valid @RequestBody RegisterRequest request,
-			@CookieValue(name = REFRESH_COOKIE, required = false) String replacedCookie, HttpServletRequest http) {
+			@CookieValue(name = REFRESH_COOKIE, required = false) String replacedCookie, HttpServletRequest http,
+			Locale locale) {
 		limits.checkRegistration(http.getRemoteAddr());
-		Session session = signUp.signUp(request);
+		Session session = signUp.signUp(request, locale);
 		endReplacedSession(replacedCookie);
 		return respond(HttpStatus.CREATED, session);
 	}
 
 	@PostMapping("/login")
 	ResponseEntity<SessionResponse> login(@Valid @RequestBody LoginRequest request,
-			@CookieValue(name = REFRESH_COOKIE, required = false) String replacedCookie, HttpServletRequest http) {
+			@CookieValue(name = REFRESH_COOKIE, required = false) String replacedCookie, HttpServletRequest http,
+			Locale locale) {
 		Account account = verifyCredentials.verify(request.email(), request.password(), http.getRemoteAddr());
 		Session session = startSession.start(account, request.device());
 		endReplacedSession(replacedCookie);
+		// The next page asks for the code, so there has to be one that works.
+		if (!account.isEmailVerified() && !verifyEmail.hasUsableCode(account.getId())
+				&& limits.mayMailVerification(account.getId())) {
+			verifyEmail.sendCode(account, locale);
+		}
 		return respond(HttpStatus.OK, session);
 	}
 
@@ -82,7 +91,7 @@ class AuthController {
 		if (session.isEmpty()) {
 			InvalidRefreshTokenException refused = new InvalidRefreshTokenException();
 			if (cookieToken != null) {
-				refused.getHeaders().add(HttpHeaders.SET_COOKIE, expiredRefreshCookie().toString());
+				refused.getHeaders().add(HttpHeaders.SET_COOKIE, RefreshCookies.expired().toString());
 			}
 			throw refused;
 		}
@@ -95,7 +104,7 @@ class AuthController {
 			@RequestBody(required = false) RefreshTokenRequest request) {
 		refreshToken(cookieToken, request).ifPresent(endSession::end);
 		return ResponseEntity.noContent()
-				.header(HttpHeaders.SET_COOKIE, expiredRefreshCookie().toString())
+				.header(HttpHeaders.SET_COOKIE, RefreshCookies.expired().toString())
 				.build();
 	}
 
@@ -108,29 +117,14 @@ class AuthController {
 		boolean web = session.platform() == Platform.WEB;
 		ResponseEntity.BodyBuilder response = ResponseEntity.status(status);
 		if (web) {
-			ResponseCookie cookie = refreshCookie(session.refreshToken(), properties.refreshTokenLifetime());
+			ResponseCookie cookie = RefreshCookies.create(session.refreshToken(), properties.refreshTokenLifetime());
 			response.header(HttpHeaders.SET_COOKIE, cookie.toString());
 		}
 		Account account = session.account();
 		return response.header(HttpHeaders.CACHE_CONTROL, "no-store").body(new SessionResponse(
-				new AccountResponse(account.getId(), account.getEmail()),
+				AccountResponse.from(account),
 				session.accessToken(),
 				properties.accessTokenLifetime().toSeconds(),
 				web ? null : session.refreshToken()));
-	}
-
-	private ResponseCookie expiredRefreshCookie() {
-		return refreshCookie("", Duration.ZERO);
-	}
-
-	/** Scripts cannot read it, other sites cannot send it, and only the auth endpoints receive it. */
-	private ResponseCookie refreshCookie(String token, Duration maxAge) {
-		return ResponseCookie.from(REFRESH_COOKIE, token)
-				.httpOnly(true)
-				.secure(true)
-				.sameSite("Strict")
-				.path(PATH)
-				.maxAge(maxAge)
-				.build();
 	}
 }
