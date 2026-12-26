@@ -11,6 +11,8 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/), sürümler: [SemVer](ht
 - `bootRun`, ortamdan veya komut satırından verilen profili ezmez. Yerel test hesabı yalnızca localhost'taki veritabanında oluşur.
 
 ### Eklendi
+- Bütün film ve dizilerin kendi kapak görseli var (`V16`). Görseller MinIO'daki `catalog-images` bucket'ında durur, `./scripts/load-catalog-images.sh` yükler; kaynak ve lisanslar `scripts/catalog-images/manifest.json` içinde (ADR 0012).
+- `GET /api/v1/catalog/rows` ve `/catalog/trending` kartları `imageCredit` taşır: yalnızca lisansı atıf isteyen görsellerde dolu.
 - E-posta doğrulama: kayıtta 6 haneli kod gönderilir, `account.email_verified_at` doğrulanan hesapları ayırır (`V14`, ADR 0010).
 - İstek koruması: katalog doğrulanmış hesap ister, `GET /api/v1/me` eklendi (ADR 0009). Ziyaretçiler için `GET /api/v1/catalog/trending`.
 - Parola değiştirme, maille parola sıfırlama (`V15`) ve bütün cihazlardan çıkış.

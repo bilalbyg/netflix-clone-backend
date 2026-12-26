@@ -5,6 +5,7 @@ Netflix'in mimarisine adım adım yaklaşan bir öğrenme projesi. v1: modüler 
 ## Gereksinimler
 - JDK 21
 - Docker Engine (docker-compose ve Testcontainers için)
+- Node 22 veya üstü (yalnızca katalog görselleri scripti için)
 - FFmpeg (v1 adım 6'dan itibaren, transkodlama için)
 
 ## Çalıştırma
@@ -33,6 +34,12 @@ docker compose up -d --wait   # PostgreSQL :5432, MinIO :9000 (konsol :9001), Ma
 | `./gradlew integrationTest` Docker hatası verir | Docker çalışmıyor. `docker version` ile kontrol et |
 | `JAVA_HOME` Java 21 değil | JDK 21 (Temurin) kur ve `JAVA_HOME` ayarla |
 | `/actuator/modulith` boş döner | Uygulama eski kodla çalışıyor; yeniden başlat |
+
+## Katalog görselleri
+```bash
+./scripts/load-catalog-images.sh   # indirir, boyutlandırır, MinIO'ya yükler; Node 22+ ve çalışan MinIO ister
+```
+Yeni kurulumda bir kez çalıştırılır, tekrarı zararsızdır. Çalıştırılmazsa kartlar renkli yer tutucu gösterir. Kaynak, yazar ve lisanslar: `scripts/catalog-images/manifest.json`.
 
 ## Örnek videolar
 ```bash

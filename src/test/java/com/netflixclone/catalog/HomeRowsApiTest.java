@@ -61,4 +61,16 @@ class HomeRowsApiTest {
 				.andExpect(jsonPath("$[5].items", hasSize(10)))
 				.andExpect(jsonPath("$[5].items[*].type", everyItem(is("SERIES"))));
 	}
+
+	@Test
+	void should_credit_the_images_that_require_attribution() throws Exception {
+		// Given the seeded catalog
+		// When
+		mvc.perform(get("/api/v1/catalog/rows").header("Accept-Language", "tr"))
+				// Then
+				.andExpect(status().isOk())
+				.andExpect(jsonPath("$[*].items[?(@.title == 'Sintel')].imageCredit",
+						hasItems("© Blender Foundation, CC BY 3.0")))
+				.andExpect(jsonPath("$[0].items[0].imageCredit").doesNotExist());
+	}
 }

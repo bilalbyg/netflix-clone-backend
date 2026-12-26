@@ -43,6 +43,10 @@ abstract class CatalogContent {
 	@Column(length = 500)
 	private String imageUrl;
 
+	/** Set only when the license of the image requires a visible credit. */
+	@Column(length = 300)
+	private String imageCredit;
+
 	private boolean featured;
 
 	private boolean top10;
@@ -118,5 +122,9 @@ abstract class CatalogContent {
 
 	String getImageUrl() {
 		return imageUrl;
+	}
+
+	String getImageCredit() {
+		return imageCredit;
 	}
 }

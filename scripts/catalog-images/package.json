@@ -1,0 +1,14 @@
+{
+  "name": "catalog-images",
+  "private": true,
+  "type": "module",
+  "description": "Local tool that fills the catalog-images bucket. Not part of the application.",
+  "scripts": {
+    "start": "node load.mjs",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "minio": "^8.0.7",
+    "sharp": "^0.35.6"
+  }
+}

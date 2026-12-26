@@ -8,7 +8,7 @@ import java.util.UUID;
 record HomeRowResponse(@NotNull UUID id, @NotNull String title, @NotNull RowLayout layout,
 		@NotNull List<Item> items) {
 
-	record Item(@NotNull UUID id, @NotNull ContentType type, @NotNull String title, String imageUrl,
+	record Item(@NotNull UUID id, @NotNull ContentType type, @NotNull String title, String imageUrl, String imageCredit,
 			@NotNull Boolean top10, Badge badge, @NotNull String genre, @NotNull String maturityRating,
 			String episodeTitle, Integer durationMinutes, Integer progressPercent) {
 	}
@@ -22,7 +22,7 @@ record HomeRowResponse(@NotNull UUID id, @NotNull String title, @NotNull RowLayo
 		boolean movie = item.getMovie() != null;
 		CatalogContent content = movie ? item.getMovie() : item.getSeries();
 		return new Item(content.getId(), movie ? ContentType.MOVIE : ContentType.SERIES, content.getName(locale),
-				content.getImageUrl(), content.isTop10(), content.getBadge(), content.getGenre(locale),
+				content.getImageUrl(), content.getImageCredit(), content.isTop10(), content.getBadge(), content.getGenre(locale),
 				MaturityRatings.localize(content.getMaturityRating(), locale), item.getEpisodeTitle(locale), item.getDurationMinutes(),
 				item.getProgressPercent());
 	}

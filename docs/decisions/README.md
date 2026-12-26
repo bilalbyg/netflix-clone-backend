@@ -15,5 +15,6 @@ Yeni bir kütüphane, araç veya desen eklerken sorun, alternatifler ve seçim n
 | [0009](0009-tokens-and-passwords.md) | Token'lar, parolalar ve istek koruması | Kabul edildi |
 | [0010](0010-email.md) | E-posta gönderimi ve doğrulama kodu | Kabul edildi |
 | [0011](0011-request-limits.md) | Deneme sınırları uygulama belleğinde | Kabul edildi |
+| [0012](0012-catalog-images.md) | Katalog görselleri MinIO'da, script ile yüklenir | Kabul edildi |
 
 Sıradaki ADR'ler: S3 istemcisi ve FFmpeg çağırma yöntemi (media).

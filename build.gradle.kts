@@ -85,6 +85,8 @@ val integrationTest = tasks.register<Test>("integrationTest") {
 		excludeTags("exercise")
 	}
 	shouldRunAfter(tasks.test)
+	// CatalogImagesTest compares the manifest with the database.
+	inputs.file("scripts/catalog-images/manifest.json")
 	// Each fork starts its own PostgreSQL container and application contexts.
 	maxParallelForks = 2
 }

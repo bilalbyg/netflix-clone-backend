@@ -43,7 +43,7 @@ class FeaturedContentApiTest {
 				.andExpect(jsonPath("$.releaseYear").value(2013))
 				.andExpect(jsonPath("$.seasonCount").value(1))
 				.andExpect(jsonPath("$.maturityRating").value("7+"))
-				.andExpect(jsonPath("$.imageUrl").value("/catalog/caminandes.png"))
+				.andExpect(jsonPath("$.imageUrl").value("/images/catalog-images/caminandes.webp"))
 				.andExpect(jsonPath("$.attribution").isNotEmpty());
 	}
 
