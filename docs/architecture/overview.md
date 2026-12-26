@@ -16,9 +16,11 @@ v1 bir **modüler monolittir** (bkz. [ADR 0001](../decisions/0001-modular-monoli
      (Flyway)                 orijinaller + HLS segmentleri
 ```
 
+identity ayrıca SMTP ile mail gönderir; yerelde Mailpit yakalar ([ADR 0010](../decisions/0010-email.md)).
+
 | Modül | Sorumluluk |
 |---|---|
-| identity | Kayıt, giriş, JWT (access + dönen refresh token), cihazlar |
+| identity | Kayıt, e-posta doğrulama, giriş, JWT (access + dönen refresh token), parola işlemleri, cihazlar |
 | profile | Hesap başına en fazla 5 profil |
 | catalog | Film, dizi, sezon, bölüm, tür |
 | media | Video yükleme, MinIO, transkodlama (FFmpeg → HLS) |
@@ -29,6 +31,6 @@ v1 bir **modüler monolittir** (bkz. [ADR 0001](../decisions/0001-modular-monoli
 Modül sınırları testlerle korunur ([modules.md](modules.md), [ADR 0004](../decisions/0004-architecture-tests.md)). Ayrıntılar: `modules.md`, `data-model.md`, `api.md` ve `video-pipeline.md`, ilgili modül geliştirildikçe yazılır.
 
 ## Sonraki adımlar için notlar
-- Spring Security eklenince (identity, adım 3) `/api-docs`, `/swagger-ui.html` ve `/actuator/health` için izin kuralı gerekir; aksi halde OpenAPI üretimi ve `npm run gen:api` kırılır.
+- Yeni bir `/api/**` ucu kendiliğinden korunur: doğrulanmış hesap ister. Ziyaretçiye açık olacaksa `ProtectRequests` içine eklenir ([ADR 0009](../decisions/0009-tokens-and-passwords.md)). `/api-docs`, `/swagger-ui.html` ve `/actuator/health` açıktır.
 - Spring Modulith olay yayın kaydı (JPA) şimdilik kapalı. Outbox ve modüller arası olaylar gerektiğinde `spring-modulith-starter-jpa` eklenir (v2, senaryo 5).
 - springdoc uç noktaları üretim ortamında kapatılmalı (`springdoc.api-docs.enabled=false`); v6'da ele alınır.

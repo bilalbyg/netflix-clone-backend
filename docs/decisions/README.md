@@ -14,5 +14,6 @@ Yeni bir kütüphane, araç veya desen eklerken sorun, alternatifler ve seçim n
 | [0008](0008-content-language.md) | İçerik dili ve çeviri tabloları | Kabul edildi |
 | [0009](0009-tokens-and-passwords.md) | Token'lar, parolalar ve istek koruması | Kabul edildi |
 | [0010](0010-email.md) | E-posta gönderimi ve doğrulama kodu | Kabul edildi |
+| [0011](0011-request-limits.md) | Deneme sınırları uygulama belleğinde | Kabul edildi |
 
 Sıradaki ADR'ler: S3 istemcisi ve FFmpeg çağırma yöntemi (media).

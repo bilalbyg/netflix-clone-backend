@@ -14,6 +14,7 @@ Web ve mobil aynı API'yi kullanacak. Backend her istekte kullanıcıyı tanıma
 ## Karar
 - Erişim token'ı: 15 dakikalık JWT, HS256 (tek servis imzalayıp doğruluyor). Spring Security Resource Server doğrular.
 - Refresh token: 7 gün, rastgele, tek kullanımlık; veritabanında yalnızca SHA-256 özeti durur.
+- Kullanılmış refresh token yeniden gelirse çalınmış sayılır ve cihazın oturumu kapanır. Yanıtı kaybolan istek için 20 saniyelik tolerans vardır.
 - Parola: BCrypt. En çok 72 bayt okuduğu için daha uzunu reddedilir.
 - `/api/**` varsayılan olarak doğrulanmış hesap ister. Açık uçlar `ProtectRequests` içinde tek tek yazılır; unutulan yeni uç kapalı kalır.
 - E-posta doğrulaması JWT içindeki `email_verified` alanındadır, katalog isteği veritabanına sormaz.

@@ -16,7 +16,7 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/), sürümler: [SemVer](ht
 - Parola değiştirme, maille parola sıfırlama (`V15`) ve bütün cihazlardan çıkış.
 - `docker-compose.yml` içinde Mailpit; gerçek mail için `.env.example`.
 - `./gradlew exercises`: çözülmeyi bekleyen üç yarış durumunun testleri, `check` dışında.
-- Deneme sınırları, aşılınca 429 (`too_many_attempts`): girişte adres ve e-posta başına 15 dakikada 5, adres başına 50, e-posta başına 100; kayıtta adres başına saatte 10. Sayaçlar bellekte durur, süresi dolanlar silinir.
+- Deneme sınırları, aşılınca 429 (`too_many_attempts`): girişte adres ve e-posta başına 15 dakikada 5, adres başına 50, e-posta başına 100; kayıtta adres başına saatte 10; parola değiştirme ve mail isteme de sınırlıdır. Sayaçlar bellekte durur, süresi dolanlar silinir (ADR 0011).
 - Yanıtı kaybolan yenileme 20 saniye içinde aynı token ile tekrarlanabilir (`V13`).
 - Giriş ve kayıt, tarayıcının cookie'sindeki eski oturumu da kapatır.
 - `POST /api/v1/auth/refresh`: tek kullanımlık refresh token ile oturumu yeniler; kullanılmış token gelirse cihazın oturumunu kapatır (`V12`).
