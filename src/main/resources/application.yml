@@ -1,4 +1,7 @@
 spring:
+  config:
+    # Local settings and secrets, not in git. See .env.example.
+    import: "optional:file:.env[.properties]"
   application:
     name: netflix-clone-backend
   datasource:
@@ -6,6 +9,20 @@ spring:
     url: ${DB_URL:jdbc:postgresql://localhost:5432/netflix}
     username: ${DB_USERNAME:netflix}
     password: ${DB_PASSWORD:netflix}
+  mail:
+    # Without settings, mails go to Mailpit from docker-compose.yml: http://localhost:8025
+    host: ${MAIL_HOST:localhost}
+    port: ${MAIL_PORT:1025}
+    username: ${MAIL_USERNAME:}
+    password: ${MAIL_PASSWORD:}
+    properties:
+      mail.smtp.auth: ${MAIL_AUTH:false}
+      mail.smtp.starttls.enable: ${MAIL_AUTH:false}
+      # Never send the password over a connection that is not encrypted.
+      mail.smtp.starttls.required: ${MAIL_AUTH:false}
+      mail.smtp.connectiontimeout: 10000
+      mail.smtp.timeout: 10000
+      mail.smtp.writetimeout: 10000
   mvc:
     problemdetails:
       enabled: true
@@ -32,6 +49,10 @@ server:
   forward-headers-strategy: none
 
 management:
+  health:
+    mail:
+      # The app works without a mail server, so its health must not depend on one.
+      enabled: false
   endpoints:
     web:
       exposure:
@@ -40,3 +61,6 @@ management:
 identity:
   # At least 32 bytes. Left empty, the app creates a random key on every start.
   jwt-secret: ${JWT_SECRET:}
+  # The address of the frontend, for links in mails.
+  web-url: ${WEB_URL:http://localhost:5173}
+  mail-from: ${MAIL_FROM:netflix-clone@example.com}

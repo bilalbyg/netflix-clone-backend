@@ -36,6 +36,13 @@ services:
       postgres:
         condition: service_healthy
 
+  # Catches the mails of the app instead of delivering them: http://localhost:8025
+  mailpit:
+    image: axllent/mailpit:v1.35.1
+    ports:
+      - "127.0.0.1:1025:1025"   # SMTP
+      - "127.0.0.1:8025:8025"   # Web inbox
+
   minio:
     # The official minio/minio image was removed from Docker Hub; Chainguard builds the
     # same server. Its free tier only publishes `latest`, so the version is not pinned.
