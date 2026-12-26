@@ -2,7 +2,7 @@
 
 Bu taslağı elle yazacağız. Kod iskeletlerinde `TODO` olan yerler sende.
 
-**Ne zaman:** parola sıfırlama dilimi. Önce `account` ve `password_reset_token` tabloları ile token üretimi hazır olmalı.
+**Durum:** Adım 1 (`PasswordResetRaceTest`, kırmızı) ve adım 2 (`ResetPassword.reset`, bilerek hatalı) hazır. Sıra adım 3'te. Öteki iki alıştırma: [identity-races.md](identity-races.md).
 
 ## Problem
 
