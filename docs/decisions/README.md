@@ -12,5 +12,7 @@ Yeni bir kütüphane, araç veya desen eklerken sorun, alternatifler ve seçim n
 | [0006](0006-separate-movie-and-series.md) | Film ve dizi ayrı entity | Kabul edildi |
 | [0007](0007-pgadmin-for-local-database.md) | Yerel veritabanı için pgAdmin | Kabul edildi |
 | [0008](0008-content-language.md) | İçerik dili ve çeviri tabloları | Kabul edildi |
+| [0009](0009-tokens-and-passwords.md) | Token'lar, parolalar ve istek koruması | Kabul edildi |
+| [0010](0010-email.md) | E-posta gönderimi ve doğrulama kodu | Kabul edildi |
 
-Sıradaki ADR'ler: JWT ve parola saklama (identity), S3 istemcisi ve FFmpeg çağırma yöntemi (media).
+Sıradaki ADR'ler: S3 istemcisi ve FFmpeg çağırma yöntemi (media).

@@ -1,6 +1,6 @@
 # Veri modeli
 
-Şema Flyway'e aittir (`src/main/resources/db/migration`). Şu an yalnızca `catalog` modülünün tabloları var.
+Şema Flyway'e aittir (`src/main/resources/db/migration`). `catalog` ve `identity` modüllerinin tabloları var.
 
 | Tablo | İçerik |
 |---|---|
@@ -10,6 +10,10 @@
 | `home_row` | Ana sayfa sırası: başlık, `position`, `layout` |
 | `home_row_translation`, `home_row_item_translation` | Sıra başlığı ve bölüm adının `en` ve `fr` çevirisi |
 | `home_row_item` | Sıradaki kart: `movie_id` veya `series_id`. Veritabanı tam olarak birinin dolu olmasını zorunlu kılar |
+| `account` | Hesap. `email_verified_at` boşsa e-posta doğrulanmamıştır |
+| `email_verification` | Hesabın açık doğrulama kodu: özet, yanlış deneme sayısı, bitiş |
+| `password_reset_token` | Sıfırlama bağlantılarının token özeti, bitiş, kullanım zamanı |
+| `device`, `refresh_token` | Oturum açılan cihazlar ve refresh token özetleri |
 
 Film ve dizi ayrı tablolardır ([ADR 0006](../decisions/0006-separate-movie-and-series.md)). Sıra ikisini karıştırabildiği için `home_row_item` iki ayrı yabancı anahtar taşır.
 

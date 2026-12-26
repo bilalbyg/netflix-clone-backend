@@ -10,6 +10,10 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/), sürümler: [SemVer](ht
 - `bootRun`, ortamdan veya komut satırından verilen profili ezmez. Yerel test hesabı yalnızca localhost'taki veritabanında oluşur.
 
 ### Eklendi
+- E-posta doğrulama: kayıtta 6 haneli kod gönderilir, `account.email_verified_at` doğrulanan hesapları ayırır (`V14`, ADR 0010).
+- İstek koruması: katalog doğrulanmış hesap ister, `GET /api/v1/me` eklendi (ADR 0009). Ziyaretçiler için `GET /api/v1/catalog/trending`.
+- Parola değiştirme, maille parola sıfırlama (`V15`) ve bütün cihazlardan çıkış.
+- `docker-compose.yml` içinde Mailpit; gerçek mail için `.env.example`.
 - Deneme sınırları, aşılınca 429 (`too_many_attempts`): girişte adres ve e-posta başına 15 dakikada 5, adres başına 50, e-posta başına 100; kayıtta adres başına saatte 10. Sayaçlar bellekte durur, süresi dolanlar silinir.
 - Yanıtı kaybolan yenileme 20 saniye içinde aynı token ile tekrarlanabilir (`V13`).
 - Giriş ve kayıt, tarayıcının cookie'sindeki eski oturumu da kapatır.

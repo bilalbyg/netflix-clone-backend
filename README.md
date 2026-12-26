@@ -9,11 +9,12 @@ Netflix'in mimarisine adım adım yaklaşan bir öğrenme projesi. v1: modüler 
 
 ## Çalıştırma
 ```bash
-docker compose up -d --wait   # PostgreSQL :5432, MinIO :9000 (konsol :9001); --wait, sağlıklı olana dek bekler
+docker compose up -d --wait   # PostgreSQL :5432, MinIO :9000 (konsol :9001), Mailpit :8025; --wait, sağlıklı olana dek bekler
 ./gradlew bootRun             # http://localhost:8080
 ```
 - OpenAPI: http://localhost:8080/api-docs · Swagger UI: http://localhost:8080/swagger-ui.html
 - Modül yapısı: http://localhost:8080/actuator/modulith
+- Mailler: varsayılan olarak Mailpit yakalar, http://localhost:8025. Gerçek posta kutusuna göndermek için `.env.example` dosyasını `.env` olarak kopyala ve doldur.
 - Yerel test hesabı: `admin@example.com` / `admin-password`. Yalnızca `local` profilinde oluşur; `bootRun` başka profil verilmediyse bu profili açar, IDE'den başlatırken `local` profilini elle seç. Veritabanı localhost'ta değilse hesap oluşturulmaz. Sunucuda kullanma.
 
 ## Testler
