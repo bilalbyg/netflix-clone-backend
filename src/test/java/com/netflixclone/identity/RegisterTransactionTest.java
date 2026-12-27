@@ -1,7 +1,7 @@
 package com.netflixclone.identity;
 
 import static com.netflixclone.identity.AuthRequests.LAPTOP;
-import static com.netflixclone.identity.AuthRequests.atOnce;
+import static com.netflixclone.Race.atOnce;
 import static com.netflixclone.identity.AuthRequests.credentials;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
