@@ -1,5 +1,6 @@
 package com.netflixclone.identity.internal;
 
+import com.netflixclone.identity.SignedInAccount;
 import jakarta.validation.Valid;
 import java.util.Locale;
 import java.util.UUID;
@@ -89,6 +90,6 @@ class MeController {
 	}
 
 	private static UUID accountId(Jwt jwt) {
-		return UUID.fromString(jwt.getSubject());
+		return SignedInAccount.from(jwt).id();
 	}
 }
