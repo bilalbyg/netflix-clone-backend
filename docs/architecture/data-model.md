@@ -1,6 +1,6 @@
 # Veri modeli
 
-Şema Flyway'e aittir (`src/main/resources/db/migration`). `catalog` ve `identity` modüllerinin tabloları var.
+Şema Flyway'e aittir (`src/main/resources/db/migration`). `catalog`, `identity` ve `profile` modüllerinin tabloları var.
 
 | Tablo | İçerik |
 |---|---|
@@ -14,6 +14,7 @@
 | `email_verification` | Hesabın açık doğrulama kodu: özet, yanlış deneme sayısı, bitiş |
 | `password_reset_token` | Sıfırlama bağlantılarının token özeti, bitiş, kullanım zamanı |
 | `device`, `refresh_token` | Oturum açılan cihazlar ve refresh token özetleri |
+| `profile` | Hesabın profilleri. `account_id` bilerek foreign key değildir ([ADR 0014](../decisions/0014-profiles.md)) |
 
 Film ve dizi ayrı tablolardır ([ADR 0006](../decisions/0006-separate-movie-and-series.md)). Sıra ikisini karıştırabildiği için `home_row_item` iki ayrı yabancı anahtar taşır.
 

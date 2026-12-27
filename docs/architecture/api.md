@@ -18,6 +18,8 @@ Güncel sözleşme uygulama çalışırken `/api-docs` adresindedir. Hatalar RFC
 | `POST /api/v1/me/email-verification/code` | Yeni kod gönderir, eskisi geçersiz olur; zaten doğrulanmışsa 409 `email_already_verified` |
 | `POST /api/v1/me/password` | Parolayı değiştirir, diğer cihazların oturumunu ve açık sıfırlama bağlantılarını kapatır; 400 `wrong_password` |
 | `DELETE /api/v1/me/sessions` | Bütün cihazların oturumunu kapatır |
+| `GET /api/v1/profiles` | Hesabın profilleri, oluşturulma sırasıyla: `id`, `name`, `isKids`, `avatar`. En fazla 5, sayfalama yok |
+| `POST /api/v1/profiles` | Profil oluşturur, 201. `name` 1-50 karakter, `avatar`: `CLASSIC`, `KIDS`, `BLUE`, `GREEN`, `YELLOW`. 5 profil varsa 409 `profile_limit_reached` ([ADR 0014](../decisions/0014-profiles.md)) |
 
 ## Kim neye erişir
 Erişim token'ı `Authorization: Bearer ...` başlığıyla gelir ([ADR 0009](../decisions/0009-tokens-and-passwords.md)).

@@ -17,5 +17,6 @@ Yeni bir kütüphane, araç veya desen eklerken sorun, alternatifler ve seçim n
 | [0011](0011-request-limits.md) | Deneme sınırları uygulama belleğinde | Kabul edildi |
 | [0012](0012-catalog-images.md) | Katalog görselleri MinIO'da, script ile yüklenir | Kabul edildi |
 | [0013](0013-catalog-previews.md) | Kart önizleme videoları hazır küçük dosyalar | Kabul edildi |
+| [0014](0014-profiles.md) | Profiller hesaba yalnızca kimlikle bağlı | Kabul edildi |
 
 Sıradaki ADR'ler: S3 istemcisi ve FFmpeg çağırma yöntemi (media).

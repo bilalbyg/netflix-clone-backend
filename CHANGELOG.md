@@ -11,6 +11,7 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/), sürümler: [SemVer](ht
 - `bootRun`, ortamdan veya komut satırından verilen profili ezmez. Yerel test hesabı yalnızca localhost'taki veritabanında oluşur.
 
 ### Eklendi
+- Profiller: `GET` ve `POST /api/v1/profiles`, hesap başına en fazla 5 (`V18`, ADR 0014). Aynı anda gelen isteklerde sınır henüz aşılabiliyor, açık alıştırma.
 - Kart önizlemesi: `/catalog/rows` ve `/catalog/trending` kartları `previewUrl`, `previewCredit`, `releaseYear` ve `seasonCount` taşır (`V17`). Dört Blender filminin videosu `catalog-previews` bucket'ında, diğerlerinde boş (ADR 0013).
 - Bütün film ve dizilerin kendi kapak görseli var (`V16`). Görseller MinIO'daki `catalog-images` bucket'ında durur, `./scripts/load-catalog-images.sh` yükler; kaynak ve lisanslar `scripts/catalog-images/manifest.json` içinde (ADR 0012).
 - `GET /api/v1/catalog/rows` ve `/catalog/trending` kartları `imageCredit` taşır: yalnızca lisansı atıf isteyen görsellerde dolu.
@@ -18,7 +19,7 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/), sürümler: [SemVer](ht
 - İstek koruması: katalog doğrulanmış hesap ister, `GET /api/v1/me` eklendi (ADR 0009). Ziyaretçiler için `GET /api/v1/catalog/trending`.
 - Parola değiştirme, maille parola sıfırlama (`V15`) ve bütün cihazlardan çıkış.
 - `docker-compose.yml` içinde Mailpit; gerçek mail için `.env.example`.
-- `./gradlew exercises`: çözülmeyi bekleyen üç yarış durumunun testleri, `check` dışında.
+- `./gradlew exercises`: çözülmeyi bekleyen yarış durumlarının testleri, `check` dışında.
 - Deneme sınırları, aşılınca 429 (`too_many_attempts`): girişte adres ve e-posta başına 15 dakikada 5, adres başına 50, e-posta başına 100; kayıtta adres başına saatte 10; parola değiştirme ve mail isteme de sınırlıdır. Sayaçlar bellekte durur, süresi dolanlar silinir (ADR 0011).
 - Yanıtı kaybolan yenileme 20 saniye içinde aynı token ile tekrarlanabilir (`V13`).
 - Giriş ve kayıt, tarayıcının cookie'sindeki eski oturumu da kapatır.

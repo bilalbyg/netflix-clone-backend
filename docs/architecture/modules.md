@@ -5,7 +5,7 @@ Her modül `com.netflixclone.<modül>` paketidir. Üst paketi public API'dir. Al
 | Modül | Sorumluluk | İzinli bağımlılık |
 |---|---|---|
 | shared | Ortak tipler, hata yönetimi (RFC 9457). Açık modül | yok |
-| identity | Kayıt, giriş, JWT, cihaz | shared |
+| identity | Kayıt, giriş, JWT, cihaz. Public API: `SignedInAccount` | shared |
 | profile | Hesap başına en fazla 5 profil | identity, shared |
 | catalog | Film, dizi, sezon, bölüm, tür | shared |
 | media | Video yükleme, MinIO, FFmpeg HLS | catalog, shared |
