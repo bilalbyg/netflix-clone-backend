@@ -10,7 +10,12 @@ Biçim: [Keep a Changelog](https://keepachangelog.com/), sürümler: [SemVer](ht
 - Parolasını sıfırlayan kullanıcı, önceki yanlış denemeler yüzünden 429 almadan giriş yapabilir.
 - `bootRun`, ortamdan veya komut satırından verilen profili ezmez. Yerel test hesabı yalnızca localhost'taki veritabanında oluşur.
 
+### Değişti
+- `GET /api/v1/catalog/rows` sayfalı: düz liste yerine `items` ve `nextCursor` döner, varsayılan 10 sıra (ADR 0016). Geriye uyumsuz, web ile birlikte değişti.
+
 ### Eklendi
+- `GET /api/v1/catalog/movies` ve `/catalog/series`: cursor sayfalamalı listeler (`V20`, ADR 0016). `/{id}` uçları telif atfıyla detayı, dizilerde sezon ve bölümleri döner.
+- `catalog`: `genre`, `season` ve `episode` tabloları, Caminandes'in üç bölümü (`V19`, ADR 0015). API yanıtları değişmedi.
 - Profiller: `GET` ve `POST /api/v1/profiles`, hesap başına en fazla 5 (`V18`, ADR 0014). Aynı anda gelen isteklerde sınır henüz aşılabiliyor, açık alıştırma.
 - Kart önizlemesi: `/catalog/rows` ve `/catalog/trending` kartları `previewUrl`, `previewCredit`, `releaseYear` ve `seasonCount` taşır (`V17`). Dört Blender filminin videosu `catalog-previews` bucket'ında, diğerlerinde boş (ADR 0013).
 - Bütün film ve dizilerin kendi kapak görseli var (`V16`). Görseller MinIO'daki `catalog-images` bucket'ında durur, `./scripts/load-catalog-images.sh` yükler; kaynak ve lisanslar `scripts/catalog-images/manifest.json` içinde (ADR 0012).

@@ -7,7 +7,10 @@ Güncel sözleşme uygulama çalışırken `/api-docs` adresindedir. Hatalar RFC
 | Uç nokta | Döner |
 |---|---|
 | `GET /api/v1/catalog/featured` | Öne çıkan içerik. Önce film, yoksa dizi; ikisi de yoksa 404 |
-| `GET /api/v1/catalog/rows` | Ana sayfa sıraları ve kartları, `position` sırasıyla |
+| `GET /api/v1/catalog/rows` | Ana sayfa sıraları ve kartları, `position` sırasıyla, sayfalı: `items` ve `nextCursor`. `limit` 1-50, varsayılan 10 |
+| `GET /api/v1/catalog/movies`, `/catalog/series` | Sayfalı liste, en yeni önce: `items` ve `nextCursor`. `limit` 1-50, varsayılan 20 |
+| `GET /api/v1/catalog/movies/{id}` | Film detayı ve telif atfı (`attribution`, `attributionUrl`); yoksa 404 `content_not_found` |
+| `GET /api/v1/catalog/series/{id}` | Dizi detayı, telif atfı, sezonlar ve bölümler; yoksa 404 `content_not_found` |
 | `POST /api/v1/auth/refresh` | Yeni erişim token'ı ve yeni refresh token; geçersizse 401 |
 | `POST /api/v1/auth/logout` | Her zaman 204. Yalnızca bu cihazın oturumunu kapatır |
 | `GET /api/v1/catalog/trending` | Ziyaretçiye açık Top 10 sırası |
@@ -20,6 +23,9 @@ Güncel sözleşme uygulama çalışırken `/api-docs` adresindedir. Hatalar RFC
 | `DELETE /api/v1/me/sessions` | Bütün cihazların oturumunu kapatır |
 | `GET /api/v1/profiles` | Hesabın profilleri, oluşturulma sırasıyla: `id`, `name`, `isKids`, `avatar`. En fazla 5, sayfalama yok |
 | `POST /api/v1/profiles` | Profil oluşturur, 201. `name` 1-50 karakter, `avatar`: `CLASSIC`, `KIDS`, `BLUE`, `GREEN`, `YELLOW`. 5 profil varsa 409 `profile_limit_reached` ([ADR 0014](../decisions/0014-profiles.md)) |
+
+## Sayfalama
+Sonraki sayfa için yanıttaki `nextCursor` değeri `cursor` parametresiyle aynen geri gönderilir. `nextCursor` boşsa son sayfadır. Bozuk cursor 400 `invalid_cursor` alır ([ADR 0016](../decisions/0016-cursor-pagination.md)).
 
 ## Kim neye erişir
 Erişim token'ı `Authorization: Bearer ...` başlığıyla gelir ([ADR 0009](../decisions/0009-tokens-and-passwords.md)).
@@ -67,6 +73,3 @@ Aşılınca yanıt 429, `too_many_attempts`. Sayaçlar bellekte durur, yeniden b
 - Token kullanılmış olsa bile cihazın bütün refresh token'ları silinir.
 - Token yoksa veya bilinmiyorsa da yanıt 204'tür. Cookie her durumda silinir (`Max-Age=0`).
 - Erişim token'ı iptal edilmez, süresi dolana kadar (en çok 15 dakika) geçerlidir.
-
-## Bilinen eksik
-`/catalog/rows` tüm sıraları tek seferde döner. Proje kuralı listelerde cursor sayfalama ister; adım 5 tamamlanmadan eklenecek.

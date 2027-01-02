@@ -18,5 +18,7 @@ Yeni bir kütüphane, araç veya desen eklerken sorun, alternatifler ve seçim n
 | [0012](0012-catalog-images.md) | Katalog görselleri MinIO'da, script ile yüklenir | Kabul edildi |
 | [0013](0013-catalog-previews.md) | Kart önizleme videoları hazır küçük dosyalar | Kabul edildi |
 | [0014](0014-profiles.md) | Profiller hesaba yalnızca kimlikle bağlı | Kabul edildi |
+| [0015](0015-genres-seasons-and-episodes.md) | Tür, sezon ve bölüm kendi tablolarında | Kabul edildi |
+| [0016](0016-cursor-pagination.md) | Cursor ile sayfalama | Kabul edildi |
 
 Sıradaki ADR'ler: S3 istemcisi ve FFmpeg çağırma yöntemi (media).

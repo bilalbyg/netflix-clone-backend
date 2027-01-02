@@ -4,9 +4,12 @@
 
 | Tablo | İçerik |
 |---|---|
-| `movie` | Film: ad, açıklama, telif atfı, tür, yıl, yaş sınırı, görsel (`image_url`, `image_credit`), önizleme videosu (`preview_url`, `preview_credit`), `featured`, `top10`, `badge` |
-| `series` | Dizi: `movie` ile aynı sütunlar ve `season_count` |
-| `movie_translation`, `series_translation` | Ad, açıklama ve türün `en` ve `fr` çevirisi. Boş alan Türkçe asıl metni kullanır ([ADR 0008](../decisions/0008-content-language.md)) |
+| `movie` | Film: ad, açıklama, telif atfı, tür (`genre_id`), yıl, yaş sınırı, görsel (`image_url`, `image_credit`), önizleme videosu (`preview_url`, `preview_credit`), `featured`, `top10`, `badge` |
+| `series` | Dizi: `movie` ile aynı sütunlar. Sezon sayısı `season` satırlarından hesaplanır |
+| `genre`, `genre_translation` | Tür adı ve `en`, `fr` çevirisi. İçerik başına tek tür ([ADR 0015](../decisions/0015-genres-seasons-and-episodes.md)) |
+| `season` | Dizinin sezonu. Numara dizi içinde tektir |
+| `episode`, `episode_translation` | Bölüm: numara (sezon içinde tek), ad, açıklama, saniye olarak süre; ad ve açıklamanın çevirisi |
+| `movie_translation`, `series_translation` | Ad ve açıklamanın `en` ve `fr` çevirisi. Boş alan Türkçe asıl metni kullanır ([ADR 0008](../decisions/0008-content-language.md)) |
 | `home_row` | Ana sayfa sırası: başlık, `position`, `layout` |
 | `home_row_translation`, `home_row_item_translation` | Sıra başlığı ve bölüm adının `en` ve `fr` çevirisi |
 | `home_row_item` | Sıradaki kart: `movie_id` veya `series_id`. Veritabanı tam olarak birinin dolu olmasını zorunlu kılar |
@@ -25,6 +28,6 @@ Film ve dizi ayrı tablolardır ([ADR 0006](../decisions/0006-separate-movie-and
 
 ## Geçici alanlar
 - `home_row_item.progress_percent`: gerçek ilerleme `playback` modülünden gelecek.
-- `home_row_item.episode_title`, `duration_minutes`: sezon ve bölüm tabloları gelince oradan okunacak.
+- `home_row_item.episode_title`, `duration_minutes`: hâlâ kartın kendi verisi. `episode` tablosu var, ama yer tutucu dizilerin bölümü olmadığı için kartlar ona bağlı değil.
 - "Listem" sabit bir sıradır; profil gelince profile ait olacak.
 - `V2`, `V4`, `V5`, `V6` örnek veri, `V9` bunların `en` ve `fr` çevirilerini ekler. `Örnek içerik` atıflı başlıkların hepsi uydurmadır.
