@@ -51,6 +51,10 @@ class HomeRow {
 		return titles.getOrDefault(locale.getLanguage(), title);
 	}
 
+	int getPosition() {
+		return position;
+	}
+
 	RowLayout getLayout() {
 		return layout;
 	}
