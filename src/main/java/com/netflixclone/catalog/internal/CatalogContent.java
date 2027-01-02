@@ -86,6 +86,10 @@ abstract class CatalogContent {
 		return id;
 	}
 
+	Instant getCreatedAt() {
+		return createdAt;
+	}
+
 	String getName() {
 		return name;
 	}
