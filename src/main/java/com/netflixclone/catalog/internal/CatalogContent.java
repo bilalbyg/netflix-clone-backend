@@ -1,13 +1,14 @@
 package com.netflixclone.catalog.internal;
 
 import jakarta.persistence.Column;
+import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
+import jakarta.persistence.ManyToOne;
 import jakarta.persistence.MappedSuperclass;
 import java.time.Instant;
 import java.util.Locale;
 import java.util.Map;
-import java.util.function.Function;
 import java.util.UUID;
 import org.hibernate.annotations.CreationTimestamp;
 
@@ -34,8 +35,8 @@ abstract class CatalogContent {
 	@Column(nullable = false)
 	private int releaseYear;
 
-	@Column(nullable = false, length = 50)
-	private String genre;
+	@ManyToOne(fetch = FetchType.LAZY, optional = false)
+	private Genre genre;
 
 	@Column(nullable = false, length = 20)
 	private String maturityRating;
@@ -70,21 +71,15 @@ abstract class CatalogContent {
 	abstract Map<String, ContentTranslation> translations();
 
 	String getName(Locale locale) {
-		return translated(locale, ContentTranslation::getName, name);
+		return ContentTranslation.pick(translations(), locale, ContentTranslation::getName, name);
 	}
 
 	String getDescription(Locale locale) {
-		return translated(locale, ContentTranslation::getDescription, description);
+		return ContentTranslation.pick(translations(), locale, ContentTranslation::getDescription, description);
 	}
 
 	String getGenre(Locale locale) {
-		return translated(locale, ContentTranslation::getGenre, genre);
-	}
-
-	private String translated(Locale locale, Function<ContentTranslation, String> field, String original) {
-		ContentTranslation translation = translations().get(locale.getLanguage());
-		String text = translation == null ? null : field.apply(translation);
-		return text == null ? original : text;
+		return genre.getName(locale);
 	}
 
 	UUID getId() {
@@ -109,10 +104,6 @@ abstract class CatalogContent {
 
 	int getReleaseYear() {
 		return releaseYear;
-	}
-
-	String getGenre() {
-		return genre;
 	}
 
 	String getMaturityRating() {
