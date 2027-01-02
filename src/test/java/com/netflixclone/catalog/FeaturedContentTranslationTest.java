@@ -30,18 +30,17 @@ class FeaturedContentTranslationTest {
 	@Autowired
 	JdbcTemplate jdbc;
 
-	private void translate(String table, String owner, String name, String locale, String title, String description,
-			String genre) {
+	private void translate(String table, String owner, String name, String locale, String title, String description) {
 		jdbc.update("delete from " + table + "_translation where locale = ? and " + table
 				+ "_id = (select id from " + table + " where name = ?)", locale, name);
-		jdbc.update("insert into " + table + "_translation (" + table + "_id, locale, name, description, genre) "
-				+ "select id, ?, ?, ?, ? from " + owner + " where name = ?", locale, title, description, genre, name);
+		jdbc.update("insert into " + table + "_translation (" + table + "_id, locale, name, description) "
+				+ "select id, ?, ?, ? from " + owner + " where name = ?", locale, title, description, name);
 	}
 
 	@Test
 	void should_return_the_featured_series_in_the_requested_language() throws Exception {
 		// Given
-		translate("series", "series", "Caminandes", "fr", null, "Un lama curieux.", "Animation");
+		translate("series", "series", "Caminandes", "fr", null, "Un lama curieux.");
 
 		// When
 		mvc.perform(get("/api/v1/catalog/featured").header("Accept-Language", "fr"))
@@ -56,6 +55,7 @@ class FeaturedContentTranslationTest {
 	void should_return_the_turkish_original_for_turkish_and_for_missing_translations() throws Exception {
 		// Given
 		jdbc.update("delete from series_translation");
+		jdbc.update("delete from genre_translation");
 
 		for (String language : new String[] { "tr", "en" }) {
 			// When
@@ -69,7 +69,7 @@ class FeaturedContentTranslationTest {
 	void should_translate_the_name_and_the_general_audience_rating_of_a_movie() throws Exception {
 		// Given
 		jdbc.update("update movie set featured = true, maturity_rating = 'Genel' where name = 'Sintel'");
-		translate("movie", "movie", "Sintel", "en", "Sintel in English", "A girl and a dragon.", "Fantasy");
+		translate("movie", "movie", "Sintel", "en", "Sintel in English", "A girl and a dragon.");
 
 		// When
 		mvc.perform(get("/api/v1/catalog/featured").header("Accept-Language", "en"))

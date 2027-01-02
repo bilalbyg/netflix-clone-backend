@@ -42,8 +42,8 @@ class HomeRowsTranslationTest {
 		jdbc.update("delete from movie_translation");
 		jdbc.update("insert into home_row_translation (row_id, locale, title) "
 				+ "select id, 'fr', 'Notre suggestion' from home_row where position = 1");
-		jdbc.update("insert into movie_translation (movie_id, locale, name, genre) "
-				+ "select id, 'fr', 'Détective Néon', 'Policier' from movie where name = 'Neon Dedektif'");
+		jdbc.update("insert into movie_translation (movie_id, locale, name) "
+				+ "select id, 'fr', 'Détective Néon' from movie where name = 'Neon Dedektif'");
 		jdbc.update("insert into home_row_item_translation (item_id, locale, episode_title) "
 				+ "select id, 'fr', 'Le premier épisode' from (" + EPISODE_ITEM + ") episode");
 	}
