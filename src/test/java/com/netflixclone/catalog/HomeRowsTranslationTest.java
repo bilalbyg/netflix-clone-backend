@@ -52,22 +52,22 @@ class HomeRowsTranslationTest {
 	void should_return_row_titles_cards_and_episode_titles_in_the_requested_language() throws Exception {
 		// Given the translations above
 		// When
-		mvc.perform(get("/api/v1/catalog/rows").header("Accept-Language", "fr"))
+		mvc.perform(get("/api/v1/catalog/rows").param("limit", "50").header("Accept-Language", "fr"))
 				// Then
 				.andExpect(status().isOk())
-				.andExpect(jsonPath("$[0].title").value("Notre suggestion"))
-				.andExpect(jsonPath("$[0].items[0].title").value("Détective Néon"))
-				.andExpect(jsonPath("$[0].items[0].genre").value("Policier"))
-				.andExpect(jsonPath("$[26].items[0].episodeTitle").value("Le premier épisode"));
+				.andExpect(jsonPath("$.items[0].title").value("Notre suggestion"))
+				.andExpect(jsonPath("$.items[0].items[0].title").value("Détective Néon"))
+				.andExpect(jsonPath("$.items[0].items[0].genre").value("Policier"))
+				.andExpect(jsonPath("$.items[26].items[0].episodeTitle").value("Le premier épisode"));
 	}
 
 	@Test
 	void should_keep_the_turkish_originals_for_turkish() throws Exception {
 		// Given the translations above
 		// When
-		mvc.perform(get("/api/v1/catalog/rows").header("Accept-Language", "tr"))
+		mvc.perform(get("/api/v1/catalog/rows").param("limit", "50").header("Accept-Language", "tr"))
 				// Then
-				.andExpect(jsonPath("$[0].title").value("Sıradaki Önerimiz"))
-				.andExpect(jsonPath("$[0].items[0].title").value("Neon Dedektif"));
+				.andExpect(jsonPath("$.items[0].title").value("Sıradaki Önerimiz"))
+				.andExpect(jsonPath("$.items[0].items[0].title").value("Neon Dedektif"));
 	}
 }
